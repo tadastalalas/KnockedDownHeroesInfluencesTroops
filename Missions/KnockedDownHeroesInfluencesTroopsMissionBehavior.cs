@@ -1,338 +1,158 @@
-using System;
 using System.Collections.Generic;
 using KnockedDownHeroesInfluencesTroops.Core;
 using KnockedDownHeroesInfluencesTroops.Diagnostics;
 using TaleWorlds.Core;
+using TaleWorlds.Library;
 using TaleWorlds.MountAndBlade;
 
 namespace KnockedDownHeroesInfluencesTroops.Missions;
 
-// KDHIT-FEATURE: a hero knocked down in a field or siege battle changes troop morale, makes the attacker's troops cheer, shows a notification and plays a voice line | gate: setting:EnableThisModification
+// KDHIT-FEATURE: a hero or a formation captain knocked down in a field, siege or sally-out battle changes troop morale, makes the attacker's troops cheer, shows a notification and plays a voice line | gate: setting:EnableThisModification (ordinary troops as captains: setting:CountTroopCaptains)
 public class KnockedDownHeroesInfluencesTroopsMissionBehavior : MissionBehavior
 {
     public override MissionBehaviorType BehaviorType => MissionBehaviorType.Other;
 
-    private float _elapsedTime;
-    private bool _listsInitialized;
+    private readonly List<Agent> _losingTroops = [];
+    private readonly List<Agent> _gainingTroops = [];
 
-    private readonly List<Agent> _friendlyInfantryCaptains = [];
-    private readonly List<Agent> _friendlyArchersCaptains = [];
-    private readonly List<Agent> _friendlyCavalryCaptains = [];
-    private readonly List<Agent> _friendlyHorseArchersCaptains = [];
-
-    private readonly List<Agent> _enemyInfantryCaptains = [];
-    private readonly List<Agent> _enemyArchersCaptains = [];
-    private readonly List<Agent> _enemyCavalryCaptains = [];
-    private readonly List<Agent> _enemyHorseArchersCaptains = [];
-
-    private readonly Dictionary<Agent, List<Agent>> _troopsOfFormationCaptains = new();
-
-    // Troop lists are reused between rescans, so a rescan allocates no new lists.
-    private readonly Stack<List<Agent>> _spareTroopLists = new();
-
-    private static bool IsSupportedBattle => Mission.Current is { } mission && (mission.IsFieldBattle || mission.IsSiegeBattle);
+    private static bool IsSupportedBattle => Mission.Current is { } mission && (mission.IsFieldBattle || mission.IsSiegeBattle || mission.IsSallyOutBattle);
 
     public override void OnMissionTick(float dt)
     {
         base.OnMissionTick(dt);
 
-        if (!ModSettings.EnableThisModification)
-            return;
-
-        MainSetup(dt);
-        MissionUtilities.ProcessCheerQueue(dt);
+        if (ModSettings.EnableThisModification)
+            MissionUtilities.ProcessCheerQueue(dt);
     }
 
-    private void MainSetup(float dt)
-    {
-        if (!IsSupportedBattle)
-            return;
-
-        _elapsedTime += dt;
-        if (_listsInitialized && _elapsedTime < Math.Max(1, ModSettings.UpdateIntervalInSeconds))
-            return;
-
-        InitializeTeamsFormationsCaptainsAndTroops();
-        _listsInitialized = true;
-        _elapsedTime = 0f;
-    }
-
-    private void InitializeTeamsFormationsCaptainsAndTroops()
-    {
-        ClearAllLists();
-
-        int totalTeamsCount = 0;
-        int friendlyTeamsCount = 0;
-        int enemyTeamsCount = 0;
-
-        foreach (Team team in Mission.Current.Teams)
-        {
-            totalTeamsCount++;
-            if (team.IsPlayerAlly)
-            {
-                friendlyTeamsCount++;
-                ProcessTeamFormations(team, _friendlyInfantryCaptains, _friendlyArchersCaptains, _friendlyCavalryCaptains, _friendlyHorseArchersCaptains);
-            }
-            else
-            {
-                enemyTeamsCount++;
-                ProcessTeamFormations(team, _enemyInfantryCaptains, _enemyArchersCaptains, _enemyCavalryCaptains, _enemyHorseArchersCaptains);
-            }
-        }
-
-        if (ModSettings.LoggingEnabled)
-            KdhitLog.Debug($"Teams: total {totalTeamsCount}, friendly {friendlyTeamsCount}, enemy {enemyTeamsCount}.");
-    }
-
-    private void ClearAllLists()
-    {
-        _friendlyInfantryCaptains.Clear();
-        _friendlyArchersCaptains.Clear();
-        _friendlyCavalryCaptains.Clear();
-        _friendlyHorseArchersCaptains.Clear();
-        _enemyInfantryCaptains.Clear();
-        _enemyArchersCaptains.Clear();
-        _enemyCavalryCaptains.Clear();
-        _enemyHorseArchersCaptains.Clear();
-
-        foreach (List<Agent> troops in _troopsOfFormationCaptains.Values)
-        {
-            troops.Clear();
-            _spareTroopLists.Push(troops);
-        }
-
-        _troopsOfFormationCaptains.Clear();
-    }
-
-    private void ProcessTeamFormations(Team team, List<Agent> infantryCaptains, List<Agent> archersCaptains, List<Agent> cavalryCaptains, List<Agent> horseArchersCaptains)
-    {
-        int infantryFormationsCount = 0;
-        int archersFormationsCount = 0;
-        int cavalryFormationsCount = 0;
-        int horseArchersFormationsCount = 0;
-
-        foreach (Formation formation in team.FormationsIncludingEmpty)
-        {
-            if (formation.CountOfUnits <= 0)
-                continue;
-
-            FormationKind formationKind = MissionUtilities.GetFormationKind(formation);
-            switch (formationKind)
-            {
-                case FormationKind.Infantry:
-                    infantryFormationsCount++;
-                    break;
-                case FormationKind.Archers:
-                    archersFormationsCount++;
-                    break;
-                case FormationKind.Cavalry:
-                    cavalryFormationsCount++;
-                    break;
-                case FormationKind.HorseArchers:
-                    horseArchersFormationsCount++;
-                    break;
-            }
-
-            ProcessFormation(formation, formationKind, infantryCaptains, archersCaptains, cavalryCaptains, horseArchersCaptains);
-        }
-
-        if (ModSettings.LoggingEnabled)
-            KdhitLog.Debug($"{MissionUtilities.SideLogLabel(team.IsPlayerAlly)} team formations: infantry {infantryFormationsCount}, archers {archersFormationsCount}, cavalry {cavalryFormationsCount}, horse archers {horseArchersFormationsCount}.");
-    }
-
-    private void ProcessFormation(Formation formation, FormationKind formationKind, List<Agent> infantryCaptains, List<Agent> archersCaptains, List<Agent> cavalryCaptains, List<Agent> horseArchersCaptains)
-    {
-        Agent? captain = formation.Captain;
-        if (captain == null)
-            return;
-
-        AddCaptainToFormationLists(captain, formationKind, infantryCaptains, archersCaptains, cavalryCaptains, horseArchersCaptains);
-
-        // A captain of several formations keeps one list, refilled like before.
-        if (_troopsOfFormationCaptains.TryGetValue(captain, out List<Agent>? troops))
-        {
-            troops.Clear();
-        }
-        else
-        {
-            troops = RentTroopList();
-            _troopsOfFormationCaptains[captain] = troops;
-        }
-
-        foreach (Agent agent in formation.Team.ActiveAgents)
-            if (agent.Formation != null && agent.Formation.Captain == captain)
-                troops.Add(agent);
-
-        if (ModSettings.LoggingEnabled)
-            KdhitLog.Debug($"{MissionUtilities.SideLogLabel(formation.Team.IsPlayerAlly)} {formationKind} formation captain: {captain.Name}, troops in formation: {troops.Count}.");
-    }
-
-    private List<Agent> RentTroopList() => _spareTroopLists.Count > 0 ? _spareTroopLists.Pop() : [];
-
-    private static void AddCaptainToFormationLists(Agent captain, FormationKind formationKind, List<Agent> infantryCaptains, List<Agent> archersCaptains, List<Agent> cavalryCaptains, List<Agent> horseArchersCaptains)
-    {
-        switch (formationKind)
-        {
-            case FormationKind.Infantry:
-                infantryCaptains.Add(captain);
-                break;
-            case FormationKind.Archers:
-                archersCaptains.Add(captain);
-                break;
-            case FormationKind.Cavalry:
-                cavalryCaptains.Add(captain);
-                break;
-            case FormationKind.HorseArchers:
-                horseArchersCaptains.Add(captain);
-                break;
-        }
-    }
-
-    private bool IsCaptain(Agent agent) => MissionUtilities.IsAgentCaptain(agent, _friendlyInfantryCaptains, _friendlyArchersCaptains, _friendlyCavalryCaptains, _friendlyHorseArchersCaptains, _enemyInfantryCaptains, _enemyArchersCaptains, _enemyCavalryCaptains, _enemyHorseArchersCaptains);
-
+    // Roles are read here, at the moment of the fall: the game clears Formation.Captain only after every behavior's OnAgentRemoved.
     public override void OnAgentRemoved(Agent? affectedAgent, Agent? affectorAgent, AgentState agentState, KillingBlow blow)
     {
         base.OnAgentRemoved(affectedAgent, affectorAgent, agentState, blow);
 
-        if (!ModSettings.EnableThisModification || !IsSupportedBattle ||
-            affectedAgent == null || affectorAgent == null || affectedAgent == affectorAgent ||
-            affectedAgent.Team == null || affectorAgent.Team == null ||
-            !affectedAgent.Team.IsEnemyOf(affectorAgent.Team)) return;
-
-        if (!affectedAgent.IsHero)
+        if (!ModSettings.EnableThisModification || !IsSupportedBattle)
             return;
 
-        PlayFallReactionVoiceLineIfApplicable(affectedAgent);
+        if (agentState != AgentState.Killed && agentState != AgentState.Unconscious)
+            return;
 
-        if (affectorAgent.IsHero)
-            HeroKnockedDownAgent(affectorAgent, affectedAgent);
-        else
-            SimpleTroopKnockedDownAgent(affectorAgent, affectedAgent);
+        // Trampled: the game names the horse as the attacker, the knockdown belongs to its rider.
+        Agent? attacker = affectorAgent is { IsMount: true } ? affectorAgent.RiderAgent : affectorAgent;
+
+        if (affectedAgent is not { IsHuman: true } || attacker == null || attacker == affectedAgent ||
+            affectedAgent.Team == null || attacker.Team == null || !affectedAgent.Team.IsEnemyOf(attacker.Team))
+            return;
+
+        BattleRole fallenRole = GetRole(affectedAgent, out Formation? fallenFormation);
+        if (fallenRole == BattleRole.Troop)
+            return;
+
+        BattleRole attackerRole = GetRole(attacker, out _);
+
+        ApplyMorale(attacker, attackerRole, affectedAgent, fallenRole);
+        MissionUtilities.QueueCheer(_gainingTroops);
+        MissionUtilities.PlayHeroFallReactionVoiceLine(affectedAgent, fallenRole);
+
+        if (ModSettings.ShowOnScreenNotifications)
+            MissionUtilities.ShowFallNotification(attacker, affectedAgent, fallenRole, fallenFormation);
+    }
+
+    private static BattleRole GetRole(Agent agent, out Formation? captainedFormation)
+    {
+        captainedFormation = null;
+
+        if (agent.Team.GeneralAgent == agent)
+            return BattleRole.General;
+
+        if (agent.IsHero || ModSettings.CountTroopCaptains)
+        {
+            captainedFormation = GetCaptainedFormation(agent);
+            if (captainedFormation != null)
+                return BattleRole.Captain;
+        }
+
+        return agent.IsHero ? BattleRole.UnassignedHero : BattleRole.Troop;
+    }
+
+    private static Formation? GetCaptainedFormation(Agent agent)
+    {
+        if (agent.Formation is { } ownFormation && ownFormation.Captain == agent)
+            return ownFormation;
+
+        // A captain can lead a formation he does not stand in.
+        MBList<Formation> formations = agent.Team.FormationsIncludingEmpty;
+        for (int i = 0; i < formations.Count; i++)
+        {
+            Formation formation = formations[i];
+            if (formation.Captain == agent && formation.CountOfUnits > 0)
+                return formation;
+        }
+
+        return null;
+    }
+
+    private void ApplyMorale(Agent attacker, BattleRole attackerRole, Agent fallen, BattleRole fallenRole)
+    {
+        float range = MoraleRules.GetRange(attackerRole, fallenRole);
+        MoraleReach lossReach = MoraleRules.GetLossReach(attackerRole, fallenRole);
+        MoraleReach gainReach = MoraleRules.GetGainReach(attackerRole);
+        int loss = MoraleRules.GetLoss(attackerRole, fallenRole);
+        int gain = MoraleRules.GetGain(attackerRole, fallenRole);
+
+        CollectTroops(fallen, lossReach, range, _losingTroops);
+        CollectTroops(attacker, gainReach, range, _gainingTroops);
+        ChangeMorale(_losingTroops, -loss);
+        ChangeMorale(_gainingTroops, gain);
 
         if (ModSettings.LoggingEnabled)
-            MissionUtilities.LogKnockdown(affectorAgent, affectedAgent);
+            KdhitLog.Debug($"{MissionUtilities.DescribeForLog(attacker, attackerRole)} knocked down {MissionUtilities.DescribeForLog(fallen, fallenRole)}. " +
+                           $"Loss {loss} ({lossReach}, {_losingTroops.Count} troops), gain {gain} ({gainReach}, {_gainingTroops.Count} troops), range {range} m.");
     }
 
-    private void PlayFallReactionVoiceLineIfApplicable(Agent affectedAgent)
+    private void CollectTroops(Agent center, MoraleReach reach, float range, List<Agent> troops)
     {
-        if (MissionUtilities.IsAgentGeneral(affectedAgent))
-            MissionUtilities.PlayHeroFallReactionVoiceLine(affectedAgent, victimIsGeneral: true);
-        else if (IsCaptain(affectedAgent))
-            MissionUtilities.PlayHeroFallReactionVoiceLine(affectedAgent, victimIsGeneral: false);
-    }
+        troops.Clear();
 
-    private void HeroKnockedDownAgent(Agent attackerAgent, Agent victimAgent)
-    {
-        if (MissionUtilities.IsAgentGeneral(attackerAgent))
-            GeneralKnockedDownAgent(attackerAgent, victimAgent);
-        else if (IsCaptain(attackerAgent))
-            CaptainKnockedDownAgent(attackerAgent, victimAgent);
-        else
-            UnassignedHeroKnockedDownAgent(attackerAgent, victimAgent);
-    }
-
-    private void GeneralKnockedDownAgent(Agent affectorAgent, Agent affectedAgent)
-    {
-        MissionUtilities.SetWantsToYellForTeam(affectorAgent.Team);
-
-        if (MissionUtilities.IsAgentGeneral(affectedAgent))
+        if (reach != MoraleReach.Range)
         {
-            MissionUtilities.UpdateTeamMorale(affectedAgent.Team, -ModSettings.MoraleChangeWhenGeneralHeroKillsGeneralHero);
-            MissionUtilities.UpdateTeamMorale(affectorAgent.Team, ModSettings.MoraleGainWhenGeneralHeroKillsGeneralHero);
-            ShowOnScreenNotification(affectorAgent, affectedAgent, MissionUtilities.DisplayQuickInformationMessageWhenGeneralFalls);
+            MBReadOnlyList<Agent> teamAgents = center.Team.ActiveAgents;
+            for (int i = 0; i < teamAgents.Count; i++)
+            {
+                Agent agent = teamAgents[i];
+                if (reach == MoraleReach.Team || agent.Formation?.Captain == center)
+                    troops.Add(agent);
+            }
+
+            return;
         }
-        else if (IsCaptain(affectedAgent))
+
+        // Allied parties fight in a team of their own: a range reaches every friendly team.
+        Vec3 origin = center.Position;
+        float rangeSquared = range * range;
+        Mission.TeamCollection teams = Mission.Teams;
+        for (int t = 0; t < teams.Count; t++)
         {
-            MissionUtilities.UpdateFormationMorale(_troopsOfFormationCaptains, affectedAgent, -ModSettings.MoraleChangeWhenGeneralHeroKillsCaptainHero);
-            MissionUtilities.UpdateTeamMorale(affectorAgent.Team, ModSettings.MoraleGainWhenGeneralHeroKillsCaptainHero);
-            ShowOnScreenNotification(affectorAgent, affectedAgent, MissionUtilities.DisplayQuickInformationMessageWhenCaptainFalls);
-        }
-        else
-        {
-            MissionUtilities.UpdateMoraleForNearbyAgents(affectedAgent.Team, affectedAgent, Balance.GeneralFallRange, -ModSettings.MoraleChangeWhenGeneralHeroKillsUnassignedHero);
-            MissionUtilities.UpdateMoraleForNearbyAgents(affectorAgent.Team, affectorAgent, Balance.GeneralFallRange, ModSettings.MoraleGainWhenGeneralHeroKillsUnassignedHero);
-            ShowOnScreenNotification(affectorAgent, affectedAgent, MissionUtilities.DisplayQuickInformationMessageWhenUnassignedHeroFalls);
+            Team team = teams[t];
+            if (!team.IsFriendOf(center.Team))
+                continue;
+
+            MBReadOnlyList<Agent> agents = team.ActiveAgents;
+            for (int i = 0; i < agents.Count; i++)
+            {
+                Agent agent = agents[i];
+                if (agent.Position.DistanceSquared(origin) < rangeSquared)
+                    troops.Add(agent);
+            }
         }
     }
 
-    private void CaptainKnockedDownAgent(Agent attackerAgent, Agent victimAgent)
+    private static void ChangeMorale(List<Agent> troops, int change)
     {
-        MissionUtilities.SetWantsToYellForFormation(_troopsOfFormationCaptains[attackerAgent]);
+        if (change == 0)
+            return;
 
-        if (MissionUtilities.IsAgentGeneral(victimAgent))
-        {
-            MissionUtilities.UpdateTeamMorale(victimAgent.Team, -ModSettings.MoraleChangeWhenCaptainHeroKillsGeneralHero);
-            MissionUtilities.UpdateTeamMorale(attackerAgent.Team, ModSettings.MoraleGainWhenCaptainHeroKillsGeneralHero);
-            ShowOnScreenNotification(attackerAgent, victimAgent, MissionUtilities.DisplayQuickInformationMessageWhenGeneralFalls);
-        }
-        else if (IsCaptain(victimAgent))
-        {
-            MissionUtilities.UpdateFormationMorale(_troopsOfFormationCaptains, victimAgent, -ModSettings.MoraleChangeWhenCaptainHeroKillsCaptainHero);
-            MissionUtilities.UpdateFormationMorale(_troopsOfFormationCaptains, attackerAgent, ModSettings.MoraleGainWhenCaptainHeroKillsCaptainHero);
-            ShowOnScreenNotification(attackerAgent, victimAgent, MissionUtilities.DisplayQuickInformationMessageWhenCaptainFalls);
-        }
-        else
-        {
-            MissionUtilities.UpdateMoraleForNearbyAgents(victimAgent.Team, victimAgent, Balance.UnassignedHeroFallRange + Balance.CaptainAttackerExtraRange, -ModSettings.MoraleChangeWhenCaptainHeroKillsUnassignedHero);
-            MissionUtilities.UpdateMoraleForNearbyAgents(attackerAgent.Team, attackerAgent, Balance.UnassignedHeroFallRange + Balance.CaptainAttackerExtraRange, ModSettings.MoraleGainWhenCaptainHeroKillsUnassignedHero);
-            ShowOnScreenNotification(attackerAgent, victimAgent, MissionUtilities.DisplayQuickInformationMessageWhenUnassignedHeroFalls);
-        }
-    }
-
-    private void UnassignedHeroKnockedDownAgent(Agent affectorAgent, Agent affectedAgent)
-    {
-        if (MissionUtilities.IsAgentGeneral(affectedAgent))
-        {
-            MissionUtilities.SetWantsToYellInRange(affectorAgent, Balance.GeneralFallRange + Balance.UnassignedHeroAttackerExtraRange);
-            MissionUtilities.UpdateTeamMorale(affectedAgent.Team, -ModSettings.MoraleChangeWhenUnassignedHeroKillsGeneralHero);
-            MissionUtilities.UpdateTeamMorale(affectorAgent.Team, ModSettings.MoraleGainWhenUnassignedHeroKillsGeneralHero);
-            ShowOnScreenNotification(affectorAgent, affectedAgent, MissionUtilities.DisplayQuickInformationMessageWhenGeneralFalls);
-        }
-        else if (IsCaptain(affectedAgent))
-        {
-            MissionUtilities.SetWantsToYellInRange(affectorAgent, Balance.CaptainFallRange + Balance.UnassignedHeroAttackerExtraRange);
-            MissionUtilities.UpdateFormationMorale(_troopsOfFormationCaptains, affectedAgent, -ModSettings.MoraleChangeWhenUnassignedHeroKillsCaptainHero);
-            MissionUtilities.UpdateMoraleForNearbyAgents(affectorAgent.Team, affectorAgent, Balance.CaptainFallRange + Balance.UnassignedHeroAttackerExtraRange, ModSettings.MoraleGainWhenUnassignedHeroKillsCaptainHero);
-            ShowOnScreenNotification(affectorAgent, affectedAgent, MissionUtilities.DisplayQuickInformationMessageWhenCaptainFalls);
-        }
-        else
-        {
-            MissionUtilities.SetWantsToYellInRange(affectorAgent, Balance.UnassignedHeroFallRange + Balance.UnassignedHeroAttackerExtraRange);
-            MissionUtilities.UpdateMoraleForNearbyAgents(affectedAgent.Team, affectedAgent, Balance.UnassignedHeroFallRange, -ModSettings.MoraleChangeWhenUnassignedHeroKillsUnassignedHero);
-            MissionUtilities.UpdateMoraleForNearbyAgents(affectorAgent.Team, affectorAgent, Balance.UnassignedHeroFallRange, ModSettings.MoraleGainWhenUnassignedHeroKillsUnassignedHero);
-            ShowOnScreenNotification(affectorAgent, affectedAgent, MissionUtilities.DisplayQuickInformationMessageWhenUnassignedHeroFalls);
-        }
-    }
-
-    private void SimpleTroopKnockedDownAgent(Agent affectorAgent, Agent affectedAgent)
-    {
-        if (MissionUtilities.IsAgentGeneral(affectedAgent))
-        {
-            MissionUtilities.SetWantsToYellInRange(affectorAgent, Balance.GeneralFallRange);
-            MissionUtilities.UpdateTeamMorale(affectedAgent.Team, -ModSettings.MoraleChangeWhenTroopKillsGeneralHero);
-            MissionUtilities.UpdateTeamMorale(affectorAgent.Team, ModSettings.MoraleGainWhenTroopKillsGeneralHero);
-            ShowOnScreenNotification(affectorAgent, affectedAgent, MissionUtilities.DisplayQuickInformationMessageWhenGeneralFalls);
-        }
-        else if (IsCaptain(affectedAgent))
-        {
-            MissionUtilities.SetWantsToYellInRange(affectorAgent, Balance.CaptainFallRange);
-            MissionUtilities.UpdateFormationMorale(_troopsOfFormationCaptains, affectedAgent, -ModSettings.MoraleChangeWhenTroopKillsCaptainHero);
-            MissionUtilities.UpdateMoraleForNearbyAgents(affectorAgent.Team, affectorAgent, Balance.CaptainFallRange, ModSettings.MoraleGainWhenTroopKillsCaptainHero);
-            ShowOnScreenNotification(affectorAgent, affectedAgent, MissionUtilities.DisplayQuickInformationMessageWhenCaptainFalls);
-        }
-        else
-        {
-            MissionUtilities.SetWantsToYellInRange(affectorAgent, Balance.UnassignedHeroFallRange);
-            MissionUtilities.UpdateMoraleForNearbyAgents(affectedAgent.Team, affectedAgent, Balance.UnassignedHeroFallRange, -ModSettings.MoraleChangeWhenTroopKillsUnassignedHero);
-            MissionUtilities.UpdateMoraleForNearbyAgents(affectorAgent.Team, affectorAgent, Balance.UnassignedHeroFallRange, ModSettings.MoraleGainWhenTroopKillsUnassignedHero);
-            ShowOnScreenNotification(affectorAgent, affectedAgent, MissionUtilities.DisplayQuickInformationMessageWhenUnassignedHeroFalls);
-        }
-    }
-
-    private static void ShowOnScreenNotification(Agent affectorAgent, Agent affectedAgent, Action<Agent, Agent> displayNotification)
-    {
-        if (ModSettings.ShowOnScreenNotifications)
-            displayNotification(affectorAgent, affectedAgent);
+        for (int i = 0; i < troops.Count; i++)
+            troops[i].ChangeMorale(change);
     }
 
     public override void OnRemoveBehavior()

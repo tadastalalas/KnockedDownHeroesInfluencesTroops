@@ -86,8 +86,6 @@
 		<string id="KDHIT_otYAcfm" text="Eroe non assegnato nemico abbattuto" />
 		<string id="KDHIT_tCIe7Fw" text="Questo testo verrà mostrato quando l'eroe non assegnato nemico cadrà in battaglia." />
 		<string id="KDHIT_IG2AH0v" text="Impostazioni tecniche" />
-		<string id="KDHIT_Aei3QtZ" text="Intervallo di aggiornamento della mod in secondi" />
-		<string id="KDHIT_4jgoXLb" text="Questa mod aggiorna le liste di eroi e truppe ogni XX secondi. Non è necessario modificarlo. [Predefinito: 30]" />
 		<string id="KDHIT_AGgXl75" text="Registrazione per il debug" />
 		<string id="KDHIT_BQhlZPM" text="Registrazione per il debug. [Predefinito: disabilitato]" />
 		<string id="KDHIT_hOGKEE2" text="Nascondi notifiche degli eroi non assegnati" />
@@ -96,6 +94,8 @@
 		<string id="KDHIT_3ol4FO4" text="Quando attivata, il suono dell’interfaccia riprodotto quando un eroe viene abbattuto verrà silenziato. La notifica sullo schermo verrà comunque mostrata. [Predefinito: disabilitato]" />
 		<string id="KDHIT_hFq3Zt9" text="Riproduci le battute vocali di reazione alla caduta degli eroi" />
 		<string id="KDHIT_Bn7pXo2" text="Attiva le battute pronunciate dal tuo personaggio quando un generale o un capitano di formazione alleato viene abbattuto in battaglia. [Predefinito: attivato]" />
+		<string id="KDHIT_trch5ga" text="Conta i soldati capitani" />
+		<string id="KDHIT_BM1npXR" text="Se attivato, un soldato semplice che guida una formazione conta come capitano di formazione, sia quando cade sia quando abbatte qualcuno. Se disattivato, solo gli eroi contano come capitani. [Predefinito: attivato]" />
 		<string id="KDHIT_57qRnbg" text="Il tuo generale è caduto! Nessuno ti salverà!" />
 		<string id="KDHIT_YxuK6fA" text="Il generale nemico è caduto! La vittoria è nostra!" />
 		<string id="KDHIT_ABEqr3n" text="Il tuo capitano di fanteria è caduto! Arrenditi!" />

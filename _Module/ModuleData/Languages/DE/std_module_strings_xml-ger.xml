@@ -86,8 +86,6 @@
 		<string id="KDHIT_otYAcfm" text="Feindlicher nicht zugewiesener Held gefallen" />
 		<string id="KDHIT_tCIe7Fw" text="Dieser Text wird angezeigt, wenn ein feindlicher nicht zugewiesener Held in der Schlacht fällt." />
 		<string id="KDHIT_IG2AH0v" text="Technische Einstellungen" />
-		<string id="KDHIT_Aei3QtZ" text="Mod-Update-Intervall in Sekunden" />
-		<string id="KDHIT_4jgoXLb" text="Dieses Mod aktualisiert die Helden- und Truppenlisten alle XX Sekunden. Es muss nicht geändert werden. [Standard: 30]" />
 		<string id="KDHIT_AGgXl75" text="Protokollierung für Debugging" />
 		<string id="KDHIT_BQhlZPM" text="Protokollierung für Debugging. [Standard: deaktiviert]" />
 		<string id="KDHIT_hOGKEE2" text="Benachrichtigungen für nicht zugewiesene Helden ausblenden" />
@@ -96,6 +94,8 @@
 		<string id="KDHIT_3ol4FO4" text="Wenn aktiviert, wird das UI-Geräusch, das beim Sturz eines Helden abgespielt wird, stummgeschaltet. Die Bildschirmbenachrichtigung wird weiterhin angezeigt. [Standard: deaktiviert]" />
 		<string id="KDHIT_hFq3Zt9" text="Reaktions-Sprachzeilen bei Heldensturz abspielen" />
 		<string id="KDHIT_Bn7pXo2" text="Sprachzeilen abspielen, die dein Charakter sagt, wenn ein befreundeter General oder Formationshauptmann im Kampf zu Boden geht. [Standard: aktiviert]" />
+		<string id="KDHIT_trch5ga" text="Gewöhnliche Soldaten als Kapitäne zählen" />
+		<string id="KDHIT_BM1npXR" text="Wenn aktiviert, zählt ein gewöhnlicher Soldat, der eine Formation anführt, als Formationskapitän, sowohl wenn er fällt als auch wenn er jemanden niederstreckt. Wenn deaktiviert, zählen nur Helden als Kapitäne. [Standard: aktiviert]" />
 		<string id="KDHIT_57qRnbg" text="Dein General ist gefallen! Niemand wird dich retten!" />
 		<string id="KDHIT_YxuK6fA" text="Der feindliche General ist gefallen! Der Sieg ist unser!" />
 		<string id="KDHIT_ABEqr3n" text="Dein Infanteriekapitän ist gefallen! Gib auf!" />

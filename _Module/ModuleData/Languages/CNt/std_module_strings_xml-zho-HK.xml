@@ -86,8 +86,6 @@
 		<string id="KDHIT_otYAcfm" text="敵軍未分配英雄陣亡" />
 		<string id="KDHIT_tCIe7Fw" text="當敵軍未分配英雄在戰鬥中陣亡時，將顯示此文本。" />
 		<string id="KDHIT_IG2AH0v" text="技術設定" />
-		<string id="KDHIT_Aei3QtZ" text="模組更新間隔（秒）" />
-		<string id="KDHIT_4jgoXLb" text="此模組每XX秒更新一次英雄和部隊列表。無需更改。[預設：30]" />
 		<string id="KDHIT_AGgXl75" text="除錯日誌" />
 		<string id="KDHIT_BQhlZPM" text="除錯日誌。[預設：停用]" />
 		<string id="KDHIT_hOGKEE2" text="隱藏未分配英雄的通知" />
@@ -96,6 +94,8 @@
 		<string id="KDHIT_3ol4FO4" text="啟用後，當英雄被擊倒時播放的介面音效將被靜音。螢幕通知仍會顯示。[預設：停用]" />
 		<string id="KDHIT_hFq3Zt9" text="播放英雄倒下反應語音" />
 		<string id="KDHIT_Bn7pXo2" text="啟用後，當友方將軍或編隊隊長在戰鬥中被擊倒時，會播放你角色說出的反應語音。[預設：啟用]" />
+		<string id="KDHIT_trch5ga" text="普通士兵隊長計入" />
+		<string id="KDHIT_BM1npXR" text="啟用後，率領編隊的普通士兵也算作編隊隊長，無論是他被擊倒還是他擊倒他人。停用後，只有英雄算作隊長。[預設：啟用]" />
 		<string id="KDHIT_57qRnbg" text="你的將軍倒下了！沒有人能救你了！" />
 		<string id="KDHIT_YxuK6fA" text="敵軍將軍倒下了！勝利屬於我們！" />
 		<string id="KDHIT_ABEqr3n" text="你的步兵隊長倒下了！投降吧！" />

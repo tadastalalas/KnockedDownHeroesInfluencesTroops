@@ -6,6 +6,7 @@
         <HideUnassignedHeroNotifications>false</HideUnassignedHeroNotifications>
         <DisableKnockdownSounds>false</DisableKnockdownSounds>
         <PlayHeroFallReactionVoiceLines>true</PlayHeroFallReactionVoiceLines>
+        <CountTroopCaptains>true</CountTroopCaptains>
     </MainSettings>
     <MoralePenalties>
         <MoraleChangeWhenTroopKillsUnassignedHero>2</MoraleChangeWhenTroopKillsUnassignedHero>
@@ -50,7 +51,6 @@
         <EnemyUnassignedHeroFallenNotification>One of their heroes has fallen!</EnemyUnassignedHeroFallenNotification>
     </NotificationTexts>
     <TechnicalSettings>
-        <UpdateIntervalInSeconds>30</UpdateIntervalInSeconds>
         <LoggingEnabled>false</LoggingEnabled>
     </TechnicalSettings>
 </ModConfiguration>

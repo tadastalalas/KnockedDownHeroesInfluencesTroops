@@ -86,8 +86,6 @@
 		<string id="KDHIT_otYAcfm" text="敵の未割り当て英雄が倒れた" />
 		<string id="KDHIT_tCIe7Fw" text="敵の未割り当て英雄が戦闘で倒れたときにこのテキストが表示されます。" />
 		<string id="KDHIT_IG2AH0v" text="技術的な設定" />
-		<string id="KDHIT_Aei3QtZ" text="モッドの更新間隔（秒）" />
-		<string id="KDHIT_4jgoXLb" text="このモッドはXX秒ごとに英雄と部隊のリストを更新します。変更する必要はありません。[デフォルト: 30]" />
 		<string id="KDHIT_AGgXl75" text="デバッグ用のログ記録" />
 		<string id="KDHIT_BQhlZPM" text="デバッグ用のログ記録。[デフォルト: 無効]" />
 		<string id="KDHIT_hOGKEE2" text="未割り当て英雄の通知を非表示にする" />
@@ -96,6 +94,8 @@
 		<string id="KDHIT_3ol4FO4" text="有効にすると、英雄が倒れたときに再生されるUI効果音がミュートされます。画面上の通知は引き続き表示されます。[デフォルト: 無効]" />
 		<string id="KDHIT_hFq3Zt9" text="英雄負傷時のリアクション音声を再生" />
 		<string id="KDHIT_Bn7pXo2" text="戦闘中に味方の将軍または編成隊長が倒れたとき、プレイヤーキャラクターの音声リアクションを再生します。[デフォルト: 有効]" />
+		<string id="KDHIT_trch5ga" text="一般兵の隊長も対象にする" />
+		<string id="KDHIT_BM1npXR" text="有効にすると、編成を率いる一般兵は、倒されたときも誰かを倒したときも編成隊長として扱われます。無効にすると、英雄だけが隊長として扱われます。[デフォルト: 有効]" />
 		<string id="KDHIT_57qRnbg" text="味方の将軍が倒れた！もう誰も助けてくれない！" />
 		<string id="KDHIT_YxuK6fA" text="敵の将軍が倒れた！勝利は我らのものだ！" />
 		<string id="KDHIT_ABEqr3n" text="味方の歩兵隊長が倒れた！降伏しろ！" />

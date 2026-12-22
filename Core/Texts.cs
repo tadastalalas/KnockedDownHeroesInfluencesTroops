@@ -41,7 +41,9 @@ internal static class Texts
         public const string DisableKnockdownSounds = "{=KDHIT_Z30i9MU}Disable Hero Knockdown Sounds";
         public const string DisableKnockdownSoundsHint = "{=KDHIT_3ol4FO4}When enabled, the UI sound played when a hero is knocked down will be muted. The on-screen notification still appears. [Default: disabled]";
         public const string PlayHeroFallReactionVoiceLines = "{=KDHIT_hFq3Zt9}Play Hero Fall Reaction Voice Lines";
-        public const string PlayHeroFallReactionVoiceLinesHint = "{=KDHIT_Bn7pXo2}Toggle voice lines said by your character when a general or formation captain, friendly or enemy, is knocked down in battle. [Default: enabled]";
+        public const string PlayHeroFallReactionVoiceLinesHint = "{=KDHIT_Bn7pXo2}Toggle voice lines said by your character when a friendly general or formation captain is knocked down in battle. [Default: enabled]";
+        public const string CountTroopCaptains = "{=KDHIT_trch5ga}Troop Captains Count";
+        public const string CountTroopCaptainsHint = "{=KDHIT_BM1npXR}When enabled, an ordinary troop who leads a formation counts as a formation captain, both when he falls and when he strikes. When disabled, only heroes count as captains. [Default: enabled]";
 
         public const string GroupMoralePenalties = "{=KDHIT_gfKSI8d}Morale penalties when heroes are knocked down";
         public const string PenaltyTroopKillsUnassignedHero = "{=KDHIT_c4srbaQ}When Troop Knocks Down Unassigned Hero";
@@ -122,8 +124,6 @@ internal static class Texts
         public const string EnemyUnassignedHeroFallenLabelHint = "{=KDHIT_tCIe7Fw}This text will be shown when enemy's unassigned hero will fall in battle.";
 
         public const string GroupTechnical = "{=KDHIT_IG2AH0v}Technical settings";
-        public const string UpdateIntervalInSeconds = "{=KDHIT_Aei3QtZ}Mod update interval in seconds";
-        public const string UpdateIntervalInSecondsHint = "{=KDHIT_4jgoXLb}This mod updates hero and troop lists every XX seconds. It doesn’t need to be changed. [Default: 30]";
         public const string LoggingEnabled = "{=KDHIT_AGgXl75}Logging for debugging";
         public const string LoggingEnabledHint = "{=KDHIT_BQhlZPM}Logging for debugging. [Default: disabled]";
         #endregion
