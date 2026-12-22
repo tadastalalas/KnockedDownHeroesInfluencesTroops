@@ -86,8 +86,6 @@
 		<string id="KDHIT_otYAcfm" text="敌军未分配英雄阵亡" />
 		<string id="KDHIT_tCIe7Fw" text="当敌军未分配英雄在战斗中阵亡时，将显示此文本。" />
 		<string id="KDHIT_IG2AH0v" text="技术设置" />
-		<string id="KDHIT_Aei3QtZ" text="模组更新间隔（秒）" />
-		<string id="KDHIT_4jgoXLb" text="此模组每XX秒更新一次英雄和部队列表。无需更改。[默认：30]" />
 		<string id="KDHIT_AGgXl75" text="调试日志" />
 		<string id="KDHIT_BQhlZPM" text="调试日志。[默认：禁用]" />
 		<string id="KDHIT_hOGKEE2" text="隐藏未分配英雄的通知" />
@@ -96,6 +94,8 @@
 		<string id="KDHIT_3ol4FO4" text="启用后，当英雄被击倒时播放的界面音效将被静音。屏幕通知仍会显示。[默认：禁用]" />
 		<string id="KDHIT_hFq3Zt9" text="播放英雄倒下反应语音" />
 		<string id="KDHIT_Bn7pXo2" text="启用后，当友方将军或方阵队长在战斗中被击倒时，会播放你角色说出的反应语音。[默认：启用]" />
+		<string id="KDHIT_trch5ga" text="普通士兵队长计入" />
+		<string id="KDHIT_BM1npXR" text="启用后，率领编队的普通士兵也算作编队队长，无论是他被击倒还是他击倒他人。禁用后，只有英雄算作队长。[默认：启用]" />
 		<string id="KDHIT_57qRnbg" text="你的将军倒下了！没有人能救你了！" />
 		<string id="KDHIT_YxuK6fA" text="敌军将军倒下了！胜利属于我们！" />
 		<string id="KDHIT_ABEqr3n" text="你的步兵队长倒下了！投降吧！" />

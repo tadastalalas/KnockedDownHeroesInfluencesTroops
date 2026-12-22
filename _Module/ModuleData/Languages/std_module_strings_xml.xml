@@ -86,8 +86,6 @@
 		<string id="KDHIT_otYAcfm" text="Enemy Unassigned Hero Fallen" />
 		<string id="KDHIT_tCIe7Fw" text="This text will be shown when enemy's unassigned hero will fall in battle." />
 		<string id="KDHIT_IG2AH0v" text="Technical settings" />
-		<string id="KDHIT_Aei3QtZ" text="Mod update interval in seconds" />
-		<string id="KDHIT_4jgoXLb" text="This mod updates hero and troop lists every XX seconds. It doesn’t need to be changed. [Default: 30]" />
 		<string id="KDHIT_AGgXl75" text="Logging for debugging" />
 		<string id="KDHIT_BQhlZPM" text="Logging for debugging. [Default: disabled]" />
 		<string id="KDHIT_hOGKEE2" text="Hide Unassigned Hero Notifications" />
@@ -95,7 +93,9 @@
 		<string id="KDHIT_Z30i9MU" text="Disable Hero Knockdown Sounds" />
 		<string id="KDHIT_3ol4FO4" text="When enabled, the UI sound played when a hero is knocked down will be muted. The on-screen notification still appears. [Default: disabled]" />
 		<string id="KDHIT_hFq3Zt9" text="Play Hero Fall Reaction Voice Lines" />
-		<string id="KDHIT_Bn7pXo2" text="Toggle voice lines said by your character when a general or formation captain, friendly or enemy, is knocked down in battle. [Default: enabled]" />
+		<string id="KDHIT_Bn7pXo2" text="Toggle voice lines said by your character when a friendly general or formation captain is knocked down in battle. [Default: enabled]" />
+		<string id="KDHIT_trch5ga" text="Troop Captains Count" />
+		<string id="KDHIT_BM1npXR" text="When enabled, an ordinary troop who leads a formation counts as a formation captain, both when he falls and when he strikes. When disabled, only heroes count as captains. [Default: enabled]" />
 		<string id="KDHIT_57qRnbg" text="Your general has fallen! Nobody will save you!" />
 		<string id="KDHIT_YxuK6fA" text="Enemy's general has fallen! Victory is ours!" />
 		<string id="KDHIT_ABEqr3n" text="Your infantry captain has fallen! Give up!" />

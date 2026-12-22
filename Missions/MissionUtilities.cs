@@ -1,10 +1,8 @@
 using System.Collections.Generic;
 using KnockedDownHeroesInfluencesTroops.Core;
 using KnockedDownHeroesInfluencesTroops.Data;
-using KnockedDownHeroesInfluencesTroops.Diagnostics;
 using TaleWorlds.Core;
 using TaleWorlds.Engine;
-using TaleWorlds.Library;
 using TaleWorlds.Localization;
 using TaleWorlds.MountAndBlade;
 
@@ -29,11 +27,15 @@ internal static class MissionUtilities
     private const string FriendlyLogLabel = "Friendly";
     private const string EnemyLogLabel = "Enemy";
     private const string UnknownAgentName = "Unknown";
+    private const string NotHeroLogLabel = " (not a hero)";
 
     private static string ResolveSound(bool isFriendly) => ModSettings.DisableKnockdownSounds ? string.Empty : isFriendly ? SoundFriendlyFalls : SoundEnemyFalls;
 
-    internal static void PlayHeroFallReactionVoiceLine(Agent victimAgent, bool victimIsGeneral)
+    internal static void PlayHeroFallReactionVoiceLine(Agent victimAgent, BattleRole victimRole)
     {
+        if (victimRole != BattleRole.General && victimRole != BattleRole.Captain)
+            return;
+
         if (!ModSettings.PlayHeroFallReactionVoiceLines || Mission.Current == null)
             return;
 
@@ -44,7 +46,7 @@ internal static class MissionUtilities
         if (victimAgent.Team?.Side != mainAgent.Team.Side)
             return;
 
-        string soundName = victimIsGeneral
+        string soundName = victimRole == BattleRole.General
             ? (mainAgent.IsFemale ? GeneralFallReactionSoundFemale : GeneralFallReactionSoundMale)
             : (mainAgent.IsFemale ? CaptainFallReactionSoundFemale : CaptainFallReactionSoundMale);
 
@@ -61,113 +63,12 @@ internal static class MissionUtilities
         Mission.Current.MakeSound(soundId, mainAgent.Position, false, true, -1, -1);
     }
 
-    internal static void UpdateMoraleForNearbyAgents(Team team, Agent referenceAgent, float range, float moraleChange)
+    internal static void QueueCheer(List<Agent> troops)
     {
-        int troopCount = 0;
-        float rangeSquared = range * range;
-        foreach (Agent agent in team.ActiveAgents)
-        {
-            if (agent.Position.DistanceSquared(referenceAgent.Position) < rangeSquared)
-            {
-                agent.ChangeMorale(moraleChange);
-                troopCount++;
-            }
-        }
-
-        if (ModSettings.LoggingEnabled)
-            KdhitLog.Debug($"Morale {moraleChange:+0;-0;0} for troops within {range} m: {troopCount} troops.");
-    }
-
-    internal static void UpdateTeamMorale(Team affectedTeam, float moraleChange)
-    {
-        int troopCount = 0;
-
-        foreach (Agent agent in affectedTeam.ActiveAgents)
-        {
-            agent.ChangeMorale(moraleChange);
-            troopCount++;
-        }
-
-        if (ModSettings.LoggingEnabled)
-            KdhitLog.Debug($"Morale {moraleChange:+0;-0;0} for the whole team: {troopCount} troops.");
-    }
-
-    internal static void UpdateFormationMorale(Dictionary<Agent, List<Agent>> troopsOfFormationCaptains, Agent formationCaptain, float moraleChange)
-    {
-        int troopCount = 0;
-        List<Agent> troops = troopsOfFormationCaptains[formationCaptain];
-
         for (int i = 0; i < troops.Count; i++)
-        {
-            Agent agent = troops[i];
-            if (!agent.IsActive())
-                continue;
-            agent.ChangeMorale(moraleChange);
-            troopCount++;
-        }
+            CheerQueue.Enqueue(troops[i]);
 
-        if (ModSettings.LoggingEnabled)
-            KdhitLog.Debug($"Morale {moraleChange:+0;-0;0} for the captain's formation: {troopCount} troops.");
-    }
-
-    internal static void SetWantsToYellForTeam(Team team)
-    {
-        int enqueuedCount = 0;
-        foreach (Agent agent in team.ActiveAgents)
-        {
-            if (TryEnqueueCheer(agent))
-                enqueuedCount++;
-        }
-
-        FinishEnqueue(enqueuedCount);
-    }
-
-    internal static void SetWantsToYellForFormation(List<Agent> troopsInFormation)
-    {
-        int enqueuedCount = 0;
-        for (int i = 0; i < troopsInFormation.Count; i++)
-        {
-            if (TryEnqueueCheer(troopsInFormation[i]))
-                enqueuedCount++;
-        }
-
-        FinishEnqueue(enqueuedCount);
-    }
-
-    internal static void SetWantsToYellInRange(Agent attackerAgent, float range)
-    {
-        if (attackerAgent.Team?.ActiveAgents == null)
-            return;
-
-        float rangeSquared = range * range;
-        Vec3 origin = attackerAgent.Position;
-        int enqueuedCount = 0;
-        foreach (Agent agent in attackerAgent.Team.ActiveAgents)
-        {
-            if (agent != null && agent.Position.DistanceSquared(origin) < rangeSquared && TryEnqueueCheer(agent))
-                enqueuedCount++;
-        }
-
-        FinishEnqueue(enqueuedCount);
-    }
-
-    private static bool TryEnqueueCheer(Agent? agent)
-    {
-        if (agent == null)
-            return false;
-        CheerQueue.Enqueue(agent);
-        return true;
-    }
-
-    private static void FinishEnqueue(int enqueuedCount)
-    {
-        if (enqueuedCount <= 0)
-            return;
-
-        _cheeringInProgress = true;
-
-        if (ModSettings.LoggingEnabled)
-            KdhitLog.Debug($"Troops queued to cheer: {enqueuedCount}.");
+        _cheeringInProgress = CheerQueue.Count > 0;
     }
 
     internal static void ProcessCheerQueue(float dt)
@@ -196,22 +97,7 @@ internal static class MissionUtilities
             _cheeringInProgress = false;
     }
 
-    internal static bool IsAgentGeneral(Agent agent) => agent.Team?.GeneralAgent == agent;
-
-    internal static bool IsAgentCaptain(Agent agent, List<Agent> friendlyInfantryCaptains, List<Agent> friendlyArchersCaptains, List<Agent> friendlyCavalryCaptains, List<Agent> friendlyHorseArchersCaptains, List<Agent> enemyInfantryCaptains, List<Agent> enemyArchersCaptains, List<Agent> enemyCavalryCaptains, List<Agent> enemyHorseArchersCaptains)
-    {
-        if (friendlyInfantryCaptains.Contains(agent)) return true;
-        if (friendlyArchersCaptains.Contains(agent)) return true;
-        if (friendlyCavalryCaptains.Contains(agent)) return true;
-        if (friendlyHorseArchersCaptains.Contains(agent)) return true;
-        if (enemyInfantryCaptains.Contains(agent)) return true;
-        if (enemyArchersCaptains.Contains(agent)) return true;
-        if (enemyCavalryCaptains.Contains(agent)) return true;
-        if (enemyHorseArchersCaptains.Contains(agent)) return true;
-        return false;
-    }
-
-    internal static FormationKind GetFormationKind(Formation? formation)
+    private static FormationKind GetFormationKind(Formation? formation)
     {
         if (formation == null)
             return FormationKind.Unknown;
@@ -226,20 +112,27 @@ internal static class MissionUtilities
         return FormationKind.Unknown;
     }
 
-    internal static string SideLogLabel(bool isPlayerAlly) => isPlayerAlly ? FriendlyLogLabel : EnemyLogLabel;
-
     // Debug only: callers check ModSettings.LoggingEnabled first.
-    internal static void LogKnockdown(Agent? attackerAgent, Agent? victimAgent)
-    {
-        if (attackerAgent == null || victimAgent == null || attackerAgent.Team == null || victimAgent.Team == null)
-            return;
+    internal static string DescribeForLog(Agent agent, BattleRole role) =>
+        $"{(agent.Team.IsPlayerAlly ? FriendlyLogLabel : EnemyLogLabel)} {role} {agent.Name ?? UnknownAgentName}{(agent.IsHero ? string.Empty : NotHeroLogLabel)}";
 
-        string affectorName = attackerAgent.Name ?? UnknownAgentName;
-        string affectedName = victimAgent.Name ?? UnknownAgentName;
-        KdhitLog.Debug($"{SideLogLabel(attackerAgent.Team.IsPlayerAlly)} {affectorName} knocked down {affectedName}.");
+    internal static void ShowFallNotification(Agent attackerAgent, Agent victimAgent, BattleRole victimRole, Formation? captainedFormation)
+    {
+        switch (victimRole)
+        {
+            case BattleRole.General:
+                DisplayQuickInformationMessageWhenGeneralFalls(attackerAgent, victimAgent);
+                break;
+            case BattleRole.Captain:
+                DisplayQuickInformationMessageWhenCaptainFalls(attackerAgent, victimAgent, captainedFormation);
+                break;
+            case BattleRole.UnassignedHero:
+                DisplayQuickInformationMessageWhenUnassignedHeroFalls(attackerAgent, victimAgent);
+                break;
+        }
     }
 
-    internal static void DisplayQuickInformationMessageWhenGeneralFalls(Agent attackerAgent, Agent victimAgent)
+    private static void DisplayQuickInformationMessageWhenGeneralFalls(Agent attackerAgent, Agent victimAgent)
     {
         if (victimAgent.Team.IsPlayerTeam || victimAgent.Team.IsPlayerAlly)
             ShowQuickInformation(NotificationText(ModSettings.FriendlyGeneralFallenNotification, ModConfiguration.FriendlyGeneralFallenNotificationDefault, Texts.FriendlyGeneralFallen), attackerAgent, true);
@@ -247,9 +140,9 @@ internal static class MissionUtilities
             ShowQuickInformation(NotificationText(ModSettings.EnemyGeneralFallenNotification, ModConfiguration.EnemyGeneralFallenNotificationDefault, Texts.EnemyGeneralFallen), attackerAgent, false);
     }
 
-    internal static void DisplayQuickInformationMessageWhenCaptainFalls(Agent attackerAgent, Agent victimAgent)
+    private static void DisplayQuickInformationMessageWhenCaptainFalls(Agent attackerAgent, Agent victimAgent, Formation? captainedFormation)
     {
-        FormationKind formationKind = GetFormationKind(victimAgent.Formation);
+        FormationKind formationKind = GetFormationKind(captainedFormation);
 
         if (victimAgent.Team.IsPlayerTeam || victimAgent.Team.IsPlayerAlly)
         {
@@ -277,7 +170,7 @@ internal static class MissionUtilities
         }
     }
 
-    internal static void DisplayQuickInformationMessageWhenUnassignedHeroFalls(Agent attackerAgent, Agent victimAgent)
+    private static void DisplayQuickInformationMessageWhenUnassignedHeroFalls(Agent attackerAgent, Agent victimAgent)
     {
         if (ModSettings.HideUnassignedHeroNotifications)
             return;

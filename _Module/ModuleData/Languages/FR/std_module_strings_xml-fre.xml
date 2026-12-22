@@ -86,8 +86,6 @@
 		<string id="KDHIT_otYAcfm" text="Héros non assigné ennemi abattu" />
 		<string id="KDHIT_tCIe7Fw" text="Ce texte sera affiché lorsque le héros non assigné ennemi tombera au combat." />
 		<string id="KDHIT_IG2AH0v" text="Paramètres techniques" />
-		<string id="KDHIT_Aei3QtZ" text="Intervalle de mise à jour du mod en secondes" />
-		<string id="KDHIT_4jgoXLb" text="Ce mod met à jour les listes de héros et de troupes toutes les XX secondes. Il n'est pas nécessaire de le modifier. [Par défaut : 30]" />
 		<string id="KDHIT_AGgXl75" text="Journalisation pour le débogage" />
 		<string id="KDHIT_BQhlZPM" text="Journalisation pour le débogage. [Par défaut : désactivé]" />
 		<string id="KDHIT_hOGKEE2" text="Masquer les notifications des héros non assignés" />
@@ -96,6 +94,8 @@
 		<string id="KDHIT_3ol4FO4" text="Lorsqu’elle est activée, le son de l’interface joué lorsqu’un héros est abattu sera coupé. La notification à l’écran s’affichera toujours. [Par défaut : désactivé]" />
 		<string id="KDHIT_hFq3Zt9" text="Jouer les répliques vocales de réaction à la chute des héros" />
 		<string id="KDHIT_Bn7pXo2" text="Active les répliques prononcées par votre personnage lorsqu’un général ou capitaine de formation allié est mis hors de combat en bataille. [Par défaut : activé]" />
+		<string id="KDHIT_trch5ga" text="Compter les soldats capitaines" />
+		<string id="KDHIT_BM1npXR" text="Si activé, un simple soldat qui mène une formation compte comme capitaine de formation, qu’il tombe ou qu’il abatte quelqu’un. Si désactivé, seuls les héros comptent comme capitaines. [Par défaut : activé]" />
 		<string id="KDHIT_57qRnbg" text="Votre général est tombé ! Personne ne vous sauvera !" />
 		<string id="KDHIT_YxuK6fA" text="Le général ennemi est tombé ! La victoire est à nous !" />
 		<string id="KDHIT_ABEqr3n" text="Votre capitaine d'infanterie est tombé ! Rendez-vous !" />

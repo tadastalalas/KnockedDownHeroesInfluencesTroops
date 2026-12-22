@@ -86,8 +86,6 @@
 		<string id="KDHIT_otYAcfm" text="Düşman Atanmamış Kahraman Düştü" />
 		<string id="KDHIT_tCIe7Fw" text="Düşman atanmış olmayan kahraman savaşta düştüğünde bu metin gösterilecektir." />
 		<string id="KDHIT_IG2AH0v" text="Teknik Ayarlar" />
-		<string id="KDHIT_Aei3QtZ" text="Mod güncelleme aralığı (saniye)" />
-		<string id="KDHIT_4jgoXLb" text="Bu mod, kahraman ve birlik listelerini her XX saniyede bir günceller. Değiştirilmesi gerekmez. [Varsayılan: 30]" />
 		<string id="KDHIT_AGgXl75" text="Hata ayıklama için günlük kaydı" />
 		<string id="KDHIT_BQhlZPM" text="Hata ayıklama için günlük kaydı. [Varsayılan: devre dışı]" />
 		<string id="KDHIT_hOGKEE2" text="Atanmamış Kahraman Bildirimlerini Gizle" />
@@ -96,6 +94,8 @@
 		<string id="KDHIT_3ol4FO4" text="Etkinleştirildiğinde, bir kahraman yere düştüğünde çalınan arayüz sesi susturulur. Ekrandaki bildirim yine de gösterilmeye devam eder. [Varsayılan: devre dışı]" />
 		<string id="KDHIT_hFq3Zt9" text="Kahraman Düşüş Tepki Seslerini Çal" />
 		<string id="KDHIT_Bn7pXo2" text="Savaşta dost bir general veya formasyon kaptanı yere düştüğünde karakterinizin söylediği sesli tepkileri açar. [Varsayılan: etkin]" />
+		<string id="KDHIT_trch5ga" text="Asker Kaptanlar Sayılsın" />
+		<string id="KDHIT_BM1npXR" text="Etkinleştirildiğinde, bir formasyona liderlik eden sıradan bir asker hem yere düştüğünde hem de birini yere düşürdüğünde formasyon kaptanı sayılır. Devre dışı bırakıldığında yalnızca kahramanlar kaptan sayılır. [Varsayılan: etkin]" />
 		<string id="KDHIT_57qRnbg" text="Generalin düştü! Kimse seni kurtaramayacak!" />
 		<string id="KDHIT_YxuK6fA" text="Düşman generali düştü! Zafer bizim!" />
 		<string id="KDHIT_ABEqr3n" text="Piyade kaptanın düştü! Teslim ol!" />

@@ -2,10 +2,12 @@ KnockedDownHeroesInfluencesTroops: workspace instructions. They override the glo
 
 - <Prefix>: KDHIT (Kdhit in type names). <Root> namespace and ModuleId: KnockedDownHeroesInfluencesTroops.
 - Logger: `Diagnostics\KdhitLog.cs` (Debug / Warn / Error).
-- No Harmony patches: no Patches\ folder, no PatchAll, no Lib.Harmony package, no Harmony entries in SubModule.xml.
+- No Harmony patches: no Patches\ folder, no PatchAll. Harmony stays required (Lib.Harmony in the csproj, Bannerlord.Harmony in SubModule.xml): the generated Bannerlord.ModuleLoader DLL uses it.
 - `Core\ModInfo.cs` holds the ModuleId, file and folder names and the module root path. Gameplay numbers: `Core\Balance.cs`.
 - `ModSettings.Reload()` runs in `SubModule.OnGameStart` for every game type (campaign and custom battle).
-  `SubModule.OnMissionBehaviorInitialize` adds the mission behavior; it acts only in field and siege battles.
+  `SubModule.OnMissionBehaviorInitialize` adds the mission behavior; it acts only in field, siege and sally-out battles.
+- Morale values and reach: `Missions\MoraleRules.cs`. The 24 morale setting hints describe the same table; change both together.
+- Captains and generals are read live in `OnAgentRemoved` (`Formation.Captain` is still set there). Never cache them.
 - The mod saves nothing (no campaign behavior, no SyncData).
 - Notification texts: a setting value equal to its English default in `Data\ModConfiguration.cs` is shown as the translated
   `Texts.X`; any other value is shown as typed. `Texts.Ids` builds those 12 ids from the ModConfiguration defaults.

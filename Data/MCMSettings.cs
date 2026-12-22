@@ -46,6 +46,10 @@ internal class MCMSettings : AttributeGlobalSettings<MCMSettings>
     [SettingPropertyGroup(Texts.Ids.GroupMain, GroupOrder = 0)]
     public bool PlayHeroFallReactionVoiceLines { get; set; } = ModConfiguration.PlayHeroFallReactionVoiceLinesDefault;
 
+    [SettingPropertyBool(Texts.Ids.CountTroopCaptains, Order = 5, RequireRestart = false, HintText = Texts.Ids.CountTroopCaptainsHint)]
+    [SettingPropertyGroup(Texts.Ids.GroupMain, GroupOrder = 0)]
+    public bool CountTroopCaptains { get; set; } = ModConfiguration.CountTroopCaptainsDefault;
+
     // Morale penalties when heroes are knocked down
 
     [SettingPropertyInteger(Texts.Ids.PenaltyTroopKillsUnassignedHero, ModConfiguration.MoraleChangeMin, ModConfiguration.MoraleChangeMax, WholeNumberFormat, Order = 0, RequireRestart = false, HintText = Texts.Ids.PenaltyTroopKillsUnassignedHeroHint)]
@@ -198,11 +202,7 @@ internal class MCMSettings : AttributeGlobalSettings<MCMSettings>
 
     // "Technical settings" is always the last group and "Logging for debugging" its last entry.
 
-    [SettingPropertyInteger(Texts.Ids.UpdateIntervalInSeconds, ModConfiguration.UpdateIntervalInSecondsMin, ModConfiguration.UpdateIntervalInSecondsMax, WholeNumberFormat, Order = 1, RequireRestart = false, HintText = Texts.Ids.UpdateIntervalInSecondsHint)]
-    [SettingPropertyGroup(Texts.Ids.GroupTechnical, GroupOrder = 4)]
-    public int UpdateIntervalInSeconds { get; set; } = ModConfiguration.UpdateIntervalInSecondsDefault;
-
-    [SettingPropertyBool(Texts.Ids.LoggingEnabled, Order = 2, RequireRestart = false, HintText = Texts.Ids.LoggingEnabledHint)]
+    [SettingPropertyBool(Texts.Ids.LoggingEnabled, Order = 0, RequireRestart = false, HintText = Texts.Ids.LoggingEnabledHint)]
     [SettingPropertyGroup(Texts.Ids.GroupTechnical, GroupOrder = 4)]
     public bool LoggingEnabled { get; set; } = ModConfiguration.LoggingEnabledDefault;
 }

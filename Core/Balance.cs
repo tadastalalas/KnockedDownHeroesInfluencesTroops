@@ -1,18 +1,17 @@
 namespace KnockedDownHeroesInfluencesTroops.Core;
 
-// Gameplay numbers (not player settings). Values = the mod's released behavior.
+// Gameplay numbers (not player settings).
 internal static class Balance
 {
-    // Radius in metres around the fallen hero (losses) or the attacker (gains, cheering), by the fallen hero's role.
+    // Radius in metres around the fallen one (losses) or the attacker (gains, cheering), by the fallen one's role.
     internal const float UnassignedHeroFallRange = 10f;
     internal const float CaptainFallRange = 20f;
     internal const float GeneralFallRange = 30f;
 
-    // Added to UnassignedHeroFallRange when a formation captain knocks down an unassigned hero.
-    internal const float CaptainAttackerExtraRange = 10f;
-
-    // Added to the fall range for cheering (and the captain-fall gain) when an unassigned hero is the attacker.
+    // Added to the fall range by the attacker's role (an ordinary troop adds nothing).
     internal const float UnassignedHeroAttackerExtraRange = 5f;
+    internal const float CaptainAttackerExtraRange = 10f;
+    internal const float GeneralAttackerExtraRange = 15f;
 
     // Cheering is spread over frames: this many agents yell per batch, one batch every CheerBatchIntervalSeconds.
     internal const int CheerBatchSize = 10;

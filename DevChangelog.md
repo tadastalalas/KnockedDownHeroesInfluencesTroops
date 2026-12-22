@@ -1,0 +1,27 @@
+## KDHIT v1.5.7.1
+
+- Captains and their troops are read at the moment of the knockdown instead of from lists rebuilt every 30 s.
+  - Why: the lists were out of date for up to 30 s. Battle Boosts appoints a new captain within 5 s after one falls, so new captains counted as unassigned heroes, and reinforcements or transferred troops were missed.
+  - `Missions\KnockedDownHeroesInfluencesTroopsMissionBehavior.cs` rewritten: `GetRole` / `GetCaptainedFormation` read `Team.GeneralAgent` and `Formation.Captain` inside `OnAgentRemoved`. Vanilla `Mission.OnAgentRemoved` runs every behavior first and clears the captain afterwards (`Agent.OnRemove` → `RelieveFromCaptaincy`), same in 1.4.8 and 1.5.7. Battle Boosts, Serve as Soldier, Immersive Battlefields and the decompiled 1.5.7 mods do not change a captain in between.
+  - Removed: the captain and troop lists, the rescan in `OnMissionTick`, setting `UpdateIntervalInSeconds` (MCM, xml, `ModSettings`, `Texts`) and its text ids `KDHIT_Aei3QtZ`, `KDHIT_4jgoXLb` (13 language files).
+- Reach of the morale effects now follows the setting hints (the code did something else in 11 of 24 cases). New `Missions\MoraleRules.cs` (values + reach), `Missions\BattleRole.cs`, `Missions\MoraleReach.cs`; `Core\Balance.cs`: added `GeneralAttackerExtraRange` = 15.
+  - Attacker troop: loss and gain within 10 / 20 / 30 m (unassigned hero / captain / general falls). Attacker unassigned hero: 15 / 25 / 35 m.
+  - Attacker captain: loss within 20 m / the fallen captain's formation / whole team; gain always the attacker's formation. Attacker general: loss within 25 m / the fallen captain's formation / whole team; gain always the whole team.
+  - Loss is measured around the fallen one, gain around the attacker. The troops that gain morale are the ones that cheer (cheer reach unchanged).
+  - A range now reaches every friendly team (`Team.IsFriendOf`), not only the team of the fallen one or the attacker. Team and formation effects stay inside one team.
+- New setting `CountTroopCaptains` ("Troop Captains Count", Main settings, default on; ids `KDHIT_trch5ga`, `KDHIT_BM1npXR` in 13 files): a formation captain who is not a hero counts as a captain when he falls and when he strikes. Off: such a captain is an ordinary troop.
+- Sally-out battles supported (`Mission.IsSallyOutBattle`).
+- A knockdown by a horse belongs to its rider (`affectorAgent.IsMount` → `RiderAgent`, as vanilla's `AgentMoraleInteractionLogic` does). Before, the horse has no team, so nothing happened.
+- Only `AgentState.Killed` and `Unconscious` count, never a hero who leaves the battlefield.
+- `KDHIT_Bn7pXo2` (voice line hint): English text said "friendly or enemy"; the code and the 12 translations are friendly only. English corrected.
+- Harmony is now required: the generated `Bannerlord.ModuleLoader.KnockedDownHeroesInfluencesTroops.dll` uses `0Harmony`. The mod itself still has no patches.
+  - csproj: added `Lib.Harmony` 2.4.2 (compile only), which fills in `$harmonyversion$`. `_Module\SubModule.xml`: `Bannerlord.Harmony` as a required dependency and as `LoadBeforeThis` metadata.
+- Debug log: one line per knockdown with both roles, values, reach and the number of troops.
+- Game versions: same code for 1.5.7 and 1.4.8, no `#if`.
+- Save compatibility: no change (the mod saves nothing). MCM: other saved settings are kept.
+- Verified offline: both versions build with 0 warnings; the role table of both DLLs matches the hints; the shipped xml equals the code defaults and a 1.5.7.0 xml still loads.
+- Test with Logging for debugging on (1.5.7 and 1.4.8):
+  - Field battle with Battle Boosts: a troop captain falls → captain message and morale loss; the captain appointed after him falls → again a captain.
+  - An ordinary troop strikes a captain → loss and gain `Range` 20 m; a captain strikes a captain → both `CaptainFormations`.
+  - Ride a hero down with a horse → effect credited to the rider. Sally-out battle → effects work. Next to an allied army → allied troops in range are counted.
+  - "Troop Captains Count" off → a troop captain's fall does nothing.

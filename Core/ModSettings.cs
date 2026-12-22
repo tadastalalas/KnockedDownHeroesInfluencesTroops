@@ -30,6 +30,8 @@ internal static class ModSettings
     internal static bool DisableKnockdownSounds => _useMcm ? McmDisableKnockdownSounds() : _xml.MainSettings.DisableKnockdownSounds;
 
     internal static bool PlayHeroFallReactionVoiceLines => _useMcm ? McmPlayHeroFallReactionVoiceLines() : _xml.MainSettings.PlayHeroFallReactionVoiceLines;
+
+    internal static bool CountTroopCaptains => _useMcm ? McmCountTroopCaptains() : _xml.MainSettings.CountTroopCaptains;
     #endregion
 
     #region Morale penalties
@@ -111,8 +113,6 @@ internal static class ModSettings
     #endregion
 
     #region Technical settings
-    internal static int UpdateIntervalInSeconds => _useMcm ? McmUpdateIntervalInSeconds() : _xml.TechnicalSettings.UpdateIntervalInSeconds;
-
     internal static bool LoggingEnabled => _useMcm ? McmLoggingEnabled() : _xml.TechnicalSettings.LoggingEnabled;
     #endregion
 
@@ -169,6 +169,9 @@ internal static class ModSettings
 
     [MethodImpl(MethodImplOptions.NoInlining)]
     private static bool McmPlayHeroFallReactionVoiceLines() => MCMSettings.Instance?.PlayHeroFallReactionVoiceLines ?? ModConfiguration.PlayHeroFallReactionVoiceLinesDefault;
+
+    [MethodImpl(MethodImplOptions.NoInlining)]
+    private static bool McmCountTroopCaptains() => MCMSettings.Instance?.CountTroopCaptains ?? ModConfiguration.CountTroopCaptainsDefault;
 
     [MethodImpl(MethodImplOptions.NoInlining)]
     private static int McmMoraleChangeWhenTroopKillsUnassignedHero() => MCMSettings.Instance?.MoraleChangeWhenTroopKillsUnassignedHero ?? ModConfiguration.MoraleChangeWhenTroopKillsUnassignedHeroDefault;
@@ -277,9 +280,6 @@ internal static class ModSettings
 
     [MethodImpl(MethodImplOptions.NoInlining)]
     private static string McmEnemyUnassignedHeroFallenNotification() => MCMSettings.Instance?.enemyUnassignedHeroFallenNotification ?? ModConfiguration.EnemyUnassignedHeroFallenNotificationDefault;
-
-    [MethodImpl(MethodImplOptions.NoInlining)]
-    private static int McmUpdateIntervalInSeconds() => MCMSettings.Instance?.UpdateIntervalInSeconds ?? ModConfiguration.UpdateIntervalInSecondsDefault;
 
     [MethodImpl(MethodImplOptions.NoInlining)]
     private static bool McmLoggingEnabled() => MCMSettings.Instance?.LoggingEnabled ?? ModConfiguration.LoggingEnabledDefault;

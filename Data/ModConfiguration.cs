@@ -10,6 +10,7 @@ public class ModConfiguration
     public const bool HideUnassignedHeroNotificationsDefault = false;
     public const bool DisableKnockdownSoundsDefault = false;
     public const bool PlayHeroFallReactionVoiceLinesDefault = true;
+    public const bool CountTroopCaptainsDefault = true;
 
     // Every morale penalty and gain uses this range.
     public const int MoraleChangeMin = 0;
@@ -56,9 +57,6 @@ public class ModConfiguration
     public const string FriendlyUnassignedHeroFallenNotificationDefault = "One of your heroes has fallen!";
     public const string EnemyUnassignedHeroFallenNotificationDefault = "One of their heroes has fallen!";
 
-    public const int UpdateIntervalInSecondsDefault = 30;
-    public const int UpdateIntervalInSecondsMin = 1;
-    public const int UpdateIntervalInSecondsMax = 100;
     public const bool LoggingEnabledDefault = false;
 
     public MainSettingsSection MainSettings { get; set; } = new();
@@ -116,8 +114,6 @@ public class ModConfiguration
         n.EnemyHorseArchersCaptainFallenNotification ??= EnemyHorseArchersCaptainFallenNotificationDefault;
         n.FriendlyUnassignedHeroFallenNotification ??= FriendlyUnassignedHeroFallenNotificationDefault;
         n.EnemyUnassignedHeroFallenNotification ??= EnemyUnassignedHeroFallenNotificationDefault;
-
-        TechnicalSettings.UpdateIntervalInSeconds = Math.Min(Math.Max(TechnicalSettings.UpdateIntervalInSeconds, UpdateIntervalInSecondsMin), UpdateIntervalInSecondsMax);
     }
 
     private static int ClampMorale(int value) => Math.Min(Math.Max(value, MoraleChangeMin), MoraleChangeMax);
@@ -129,6 +125,7 @@ public class ModConfiguration
         public bool HideUnassignedHeroNotifications { get; set; } = HideUnassignedHeroNotificationsDefault;
         public bool DisableKnockdownSounds { get; set; } = DisableKnockdownSoundsDefault;
         public bool PlayHeroFallReactionVoiceLines { get; set; } = PlayHeroFallReactionVoiceLinesDefault;
+        public bool CountTroopCaptains { get; set; } = CountTroopCaptainsDefault;
     }
 
     public class MoralePenaltiesSection
@@ -181,8 +178,6 @@ public class ModConfiguration
 
     public class TechnicalSettingsSection
     {
-        public int UpdateIntervalInSeconds { get; set; } = UpdateIntervalInSecondsDefault;
-
         // Always the last entry.
         public bool LoggingEnabled { get; set; } = LoggingEnabledDefault;
     }

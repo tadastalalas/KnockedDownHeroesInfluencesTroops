@@ -86,8 +86,6 @@
 		<string id="KDHIT_otYAcfm" text="Héroe no asignado enemigo caído" />
 		<string id="KDHIT_tCIe7Fw" text="Este texto se mostrará cuando el héroe no asignado enemigo caiga en batalla." />
 		<string id="KDHIT_IG2AH0v" text="Configuraciones técnicas" />
-		<string id="KDHIT_Aei3QtZ" text="Intervalo de actualización del mod en segundos" />
-		<string id="KDHIT_4jgoXLb" text="Este mod actualiza las listas de héroes y tropas cada XX segundos. No necesita ser cambiado. [Predeterminado: 30]" />
 		<string id="KDHIT_AGgXl75" text="Registro para depuración" />
 		<string id="KDHIT_BQhlZPM" text="Registro para depuración. [Predeterminado: deshabilitado]" />
 		<string id="KDHIT_hOGKEE2" text="Ocultar notificaciones de héroes no asignados" />
@@ -96,6 +94,8 @@
 		<string id="KDHIT_3ol4FO4" text="Cuando está activado, se silenciará el sonido de la interfaz que se reproduce al derribar a un héroe. La notificación en pantalla seguirá apareciendo. [Predeterminado: desactivado]" />
 		<string id="KDHIT_hFq3Zt9" text="Reproducir líneas de voz de reacción a la caída de héroes" />
 		<string id="KDHIT_Bn7pXo2" text="Activa las líneas de voz que dice tu personaje cuando un general o capitán de formación aliado es derribado en batalla. [Predeterminado: habilitado]" />
+		<string id="KDHIT_trch5ga" text="Contar soldados como capitanes" />
+		<string id="KDHIT_BM1npXR" text="Si está habilitado, un soldado común que lidera una formación cuenta como capitán de formación, tanto cuando cae como cuando derriba a alguien. Si está deshabilitado, solo los héroes cuentan como capitanes. [Predeterminado: habilitado]" />
 		<string id="KDHIT_57qRnbg" text="¡Tu general ha caído! ¡Nadie te salvará!" />
 		<string id="KDHIT_YxuK6fA" text="¡El general enemigo ha caído! ¡La victoria es nuestra!" />
 		<string id="KDHIT_ABEqr3n" text="¡Tu capitán de infantería ha caído! ¡Ríndete!" />

@@ -1,3 +1,18 @@
+KDHIT v1.5.7.1 :
+
+- Fixed: formation captains are now recognized at once. Before, a captain appointed during a battle (for example by Battle Boosts) could count as an unassigned hero for up to 30 seconds, and reinforcements were left out of his formation's morale change.
+- Changed: who gains and loses morale now matches the setting descriptions.
+	Ordinary troop strikes: troops within 10 / 20 / 30 m when an unassigned hero / captain / general falls.
+	Unassigned hero strikes: troops within 15 / 25 / 35 m.
+	Formation captain strikes: his whole formation gains morale.
+	General strikes: his whole team gains morale.
+- Troops of allied armies standing in range are now affected too.
+- New: ordinary troops who lead a formation count as formation captains. New setting "Troop Captains Count" (Main settings, default on).
+- New: the mod also works in sally-out battles.
+- Fixed: knocking down a hero by riding into him had no effect. It now counts for the rider.
+- Removed the "Mod update interval in seconds" setting, it is no longer needed.
+- Now requires Harmony. Without it the mod could fail to load.
+
 KDHIT v1.5.7.0 :
 
 - Updated for game versions 1.5.7, 1.4.8 and 1.4.7 (one download, the right files are picked for your game).

@@ -86,8 +86,6 @@
 		<string id="KDHIT_otYAcfm" text="적 할당되지 않은 영웅 쓰러짐" />
 		<string id="KDHIT_tCIe7Fw" text="적 할당되지 않은 영웅이 전투에서 쓰러질 때 이 텍스트가 표시됩니다." />
 		<string id="KDHIT_IG2AH0v" text="기술 설정" />
-		<string id="KDHIT_Aei3QtZ" text="모드 업데이트 간격(초)" />
-		<string id="KDHIT_4jgoXLb" text="이 모드는 XX초마다 영웅 및 부대 목록을 업데이트합니다. 변경할 필요가 없습니다. [기본값: 30]" />
 		<string id="KDHIT_AGgXl75" text="디버깅을 위한 로깅" />
 		<string id="KDHIT_BQhlZPM" text="디버깅을 위한 로깅. [기본값: 비활성화]" />
 		<string id="KDHIT_hOGKEE2" text="할당되지 않은 영웅 알림 숨기기" />
@@ -96,6 +94,8 @@
 		<string id="KDHIT_3ol4FO4" text="활성화하면 영웅이 쓰러질 때 재생되는 UI 효과음이 음소거됩니다. 화면 알림은 계속 표시됩니다. [기본값: 비활성화]" />
 		<string id="KDHIT_hFq3Zt9" text="영웅 쓰러짐 반응 음성 대사 재생" />
 		<string id="KDHIT_Bn7pXo2" text="전투에서 아군 장군 또는 대형 대장이 쓰러졌을 때 플레이어 캐릭터의 반응 음성 대사를 재생합니다. [기본값: 활성화]" />
+		<string id="KDHIT_trch5ga" text="일반 병사 대장 포함" />
+		<string id="KDHIT_BM1npXR" text="활성화하면 부대를 이끄는 일반 병사도 쓰러질 때와 누군가를 쓰러뜨릴 때 모두 부대장으로 취급됩니다. 비활성화하면 영웅만 부대장으로 취급됩니다. [기본값: 활성화]" />
 		<string id="KDHIT_57qRnbg" text="당신의 장군이 쓰러졌다! 아무도 당신을 구하지 못한다!" />
 		<string id="KDHIT_YxuK6fA" text="적 장군이 쓰러졌다! 승리는 우리의 것이다!" />
 		<string id="KDHIT_ABEqr3n" text="당신의 보병 대장이 쓰러졌다! 포기하라!" />
