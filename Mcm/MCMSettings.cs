@@ -1,11 +1,12 @@
 using KnockedDownHeroesInfluencesTroops.Core;
+using KnockedDownHeroesInfluencesTroops.Data;
 using MCM.Abstractions.Attributes;
 using MCM.Abstractions.Attributes.v2;
 using MCM.Abstractions.Base.Global;
 
-namespace KnockedDownHeroesInfluencesTroops.Data;
+namespace KnockedDownHeroesInfluencesTroops.Mcm;
 
-// Used only when MCM is loaded. The only file that may use MCM types.
+// Compiled into KnockedDownHeroesInfluencesTroops.MCM.dll (Mcm.targets), which is loaded only when MCM is active. MCM types belong only in this folder.
 // Kept exception: property names (incl. the lowercase notification texts) are MCM save keys of the released mod.
 internal class MCMSettings : AttributeGlobalSettings<MCMSettings>
 {

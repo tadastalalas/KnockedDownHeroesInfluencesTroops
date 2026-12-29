@@ -8,6 +8,12 @@ namespace KnockedDownHeroesInfluencesTroops;
 
 public class SubModule : MBSubModuleBase
 {
+    protected override void OnSubModuleLoad()
+    {
+        base.OnSubModuleLoad();
+        McmBridge.Load();
+    }
+
     // Any game type (campaign, custom battle): the mod works in every field and siege battle.
     protected override void OnGameStart(Game game, IGameStarter gameStarterObject)
     {
