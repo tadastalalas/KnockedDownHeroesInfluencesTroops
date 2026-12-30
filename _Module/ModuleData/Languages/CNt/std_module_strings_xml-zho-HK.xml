@@ -4,98 +4,98 @@
 		<tag language="繁體中文" />
 	</tags>
 	<strings>
-		<string id="KDHIT_yz6lxdJ" text="擊倒的英雄影響部隊" />
+		<string id="KDHIT_yz6lxdJ" text="英雄被擊倒影響士兵" />
 		<string id="KDHIT_AjEK8im" text="主要設定" />
-		<string id="KDHIT_4qcKDe7" text="啟用此修改" />
-		<string id="KDHIT_ouqvaSg" text="切換此修改。[預設：啟用]" />
+		<string id="KDHIT_4qcKDe7" text="啟用此模組" />
+		<string id="KDHIT_ouqvaSg" text="切換此模組。[ 預設：啟用 ]" />
 		<string id="KDHIT_bJQyNOn" text="顯示螢幕通知" />
-		<string id="KDHIT_2EJdYrV" text="切換螢幕通知，當任何英雄被擊倒時。[預設：啟用]" />
+		<string id="KDHIT_2EJdYrV" text="切換任何英雄被擊倒時的螢幕通知。[ 預設：啟用 ]" />
 		<string id="KDHIT_gfKSI8d" text="英雄被擊倒時的士氣懲罰" />
 		<string id="KDHIT_c4srbaQ" text="當士兵擊倒未分配的英雄" />
-		<string id="KDHIT_tyxCqZv" text="敵方部隊（預設情況下，所有敵方部隊在10米半徑內）在普通士兵擊敗未擔任編隊隊長的敵方英雄時士氣下降。適用於雙方。[預設：2]" />
+		<string id="KDHIT_tyxCqZv" text="當普通士兵擊倒未擔任編隊隊長的敵方英雄時，敵軍士兵（預設為半徑 10 公尺內的所有敵軍士兵）士氣下降。雙方皆適用。[ 預設：2 ]" />
 		<string id="KDHIT_UGtdEWs" text="當士兵擊倒編隊隊長" />
-		<string id="KDHIT_PWWeMT7" text="敵方部隊（預設情況下，所有敵方部隊在20米半徑內）在普通士兵擊敗擔任編隊隊長的敵方英雄時士氣下降。適用於雙方。[預設：3]" />
+		<string id="KDHIT_PWWeMT7" text="當普通士兵擊倒擔任編隊隊長的敵方英雄時，敵軍士兵（預設為半徑 20 公尺內的所有敵軍士兵）士氣下降。雙方皆適用。[ 預設：3 ]" />
 		<string id="KDHIT_6XCQmYB" text="當士兵擊倒將軍" />
-		<string id="KDHIT_9OFc8j5" text="敵方部隊（預設情況下，所有敵方部隊在30米半徑內）在普通士兵擊敗敵方將軍時士氣下降。適用於雙方。[預設：4]" />
+		<string id="KDHIT_9OFc8j5" text="當普通士兵擊倒敵方將軍時，敵軍士兵（預設為半徑 30 公尺內的所有敵軍士兵）士氣下降。雙方皆適用。[ 預設：4 ]" />
 		<string id="KDHIT_vznAesO" text="當未分配的英雄擊倒未分配的英雄" />
-		<string id="KDHIT_7wBfD7S" text="敵方部隊（預設情況下，所有敵方部隊在15米半徑內）在未分配的英雄擊敗未擔任編隊隊長的敵方英雄時士氣下降。適用於雙方。[預設：6]" />
+		<string id="KDHIT_7wBfD7S" text="當未分配的英雄擊倒未擔任編隊隊長的敵方英雄時，敵軍士兵（預設為半徑 15 公尺內的所有敵軍士兵）士氣下降。雙方皆適用。[ 預設：6 ]" />
 		<string id="KDHIT_I6WcJCc" text="當未分配的英雄擊倒編隊隊長" />
-		<string id="KDHIT_isF6muT" text="敵方部隊（預設情況下，所有敵方部隊在25米半徑內）在未分配的英雄擊敗擔任編隊隊長的敵方英雄時士氣下降。適用於雙方。[預設：7]" />
+		<string id="KDHIT_isF6muT" text="當未分配的英雄擊倒擔任編隊隊長的敵方英雄時，敵軍士兵（預設為半徑 25 公尺內的所有敵軍士兵）士氣下降。雙方皆適用。[ 預設：7 ]" />
 		<string id="KDHIT_duYOX1f" text="當未分配的英雄擊倒將軍" />
-		<string id="KDHIT_r78H2kJ" text="敵方部隊（預設情況下，所有敵方部隊在35米半徑內）在未分配的英雄擊敗敵方將軍時士氣下降。適用於雙方。[預設：8]" />
+		<string id="KDHIT_r78H2kJ" text="當未分配的英雄擊倒敵方將軍時，敵軍士兵（預設為半徑 35 公尺內的所有敵軍士兵）士氣下降。雙方皆適用。[ 預設：8 ]" />
 		<string id="KDHIT_UUDtgj1" text="當編隊隊長擊倒未分配的英雄" />
-		<string id="KDHIT_1meRn0j" text="敵方部隊（預設情況下，所有敵方部隊在20米半徑內）在編隊隊長擊敗未擔任編隊隊長的敵方英雄時士氣下降。適用於雙方。[預設：10]" />
+		<string id="KDHIT_1meRn0j" text="當編隊隊長擊倒未擔任編隊隊長的敵方英雄時，敵軍士兵（預設為半徑 20 公尺內的所有敵軍士兵）士氣下降。雙方皆適用。[ 預設：10 ]" />
 		<string id="KDHIT_3tkkyDQ" text="當編隊隊長擊倒編隊隊長" />
-		<string id="KDHIT_7Rtfhw3" text="敵方部隊（編隊隊長的編隊部隊）在編隊隊長擊敗擔任編隊隊長的敵方英雄時士氣下降。適用於雙方。[預設：11]" />
+		<string id="KDHIT_7Rtfhw3" text="當編隊隊長擊倒擔任編隊隊長的敵方英雄時，敵軍士兵（該敵方隊長編隊中的士兵）士氣下降。雙方皆適用。[ 預設：11 ]" />
 		<string id="KDHIT_DtGsgZo" text="當編隊隊長擊倒將軍" />
-		<string id="KDHIT_zeFtZGY" text="敵方部隊（所有敵方部隊）在編隊隊長擊敗敵方將軍時士氣下降。適用於雙方。[預設：12]" />
+		<string id="KDHIT_zeFtZGY" text="當編隊隊長擊倒敵方將軍時，敵軍士兵（所有敵軍士兵）士氣下降。雙方皆適用。[ 預設：12 ]" />
 		<string id="KDHIT_KRVzkuh" text="當將軍擊倒未分配的英雄" />
-		<string id="KDHIT_fR3QOdQ" text="敵方部隊（預設情況下，所有敵方部隊在25米半徑內）在將軍擊敗未擔任編隊隊長的敵方英雄時士氣下降。適用於雙方。[預設：14]" />
+		<string id="KDHIT_fR3QOdQ" text="當將軍擊倒未擔任編隊隊長的敵方英雄時，敵軍士兵（預設為半徑 25 公尺內的所有敵軍士兵）士氣下降。雙方皆適用。[ 預設：14 ]" />
 		<string id="KDHIT_yD6sszN" text="當將軍擊倒編隊隊長" />
-		<string id="KDHIT_LEvkHZs" text="敵方部隊（編隊隊長的編隊部隊）在將軍擊敗擔任編隊隊長的敵方英雄時士氣下降。適用於雙方。[預設：15]" />
+		<string id="KDHIT_LEvkHZs" text="當將軍擊倒擔任編隊隊長的敵方英雄時，敵軍士兵（該敵方隊長編隊中的士兵）士氣下降。雙方皆適用。[ 預設：15 ]" />
 		<string id="KDHIT_j4dHqfE" text="當將軍擊倒將軍" />
-		<string id="KDHIT_Q4ntARL" text="敵方部隊（所有敵方部隊）在將軍擊敗敵方將軍時士氣下降。適用於雙方。[預設：16]" />
+		<string id="KDHIT_Q4ntARL" text="當將軍擊倒敵方將軍時，敵軍士兵（所有敵軍士兵）士氣下降。雙方皆適用。[ 預設：16 ]" />
 		<string id="KDHIT_MdLvOaI" text="英雄被擊倒時的士氣提升" />
 		<string id="KDHIT_fKK5mYm" text="當士兵擊倒未分配的英雄" />
-		<string id="KDHIT_wPkAX9J" text="攻擊方部隊（預設情況下，所有友軍部隊在10米半徑內）在普通士兵擊敗未擔任編隊隊長的敵方英雄時士氣提升。適用於雙方。[預設：2]" />
+		<string id="KDHIT_wPkAX9J" text="當普通士兵擊倒未擔任編隊隊長的敵方英雄時，攻擊方士兵（預設為半徑 10 公尺內的所有友軍士兵）士氣提升。雙方皆適用。[ 預設：2 ]" />
 		<string id="KDHIT_XhBHq0E" text="當士兵擊倒編隊隊長" />
-		<string id="KDHIT_em8SzGP" text="攻擊方部隊（預設情況下，所有友軍部隊在20米半徑內）在普通士兵擊敗擔任編隊隊長的敵方英雄時士氣提升。適用於雙方。[預設：3]" />
+		<string id="KDHIT_em8SzGP" text="當普通士兵擊倒擔任編隊隊長的敵方英雄時，攻擊方士兵（預設為半徑 20 公尺內的所有友軍士兵）士氣提升。雙方皆適用。[ 預設：3 ]" />
 		<string id="KDHIT_PeD32yh" text="當士兵擊倒將軍" />
-		<string id="KDHIT_DyZp4YZ" text="攻擊方部隊（預設情況下，所有友軍部隊在30米半徑內）在普通士兵擊敗敵方將軍時士氣提升。適用於雙方。[預設：4]" />
+		<string id="KDHIT_DyZp4YZ" text="當普通士兵擊倒敵方將軍時，攻擊方士兵（預設為半徑 30 公尺內的所有友軍士兵）士氣提升。雙方皆適用。[ 預設：4 ]" />
 		<string id="KDHIT_RteAlHu" text="當未分配的英雄擊倒未分配的英雄" />
-		<string id="KDHIT_snw15OQ" text="攻擊方部隊（預設情況下，所有友軍部隊在15米半徑內）在未分配的英雄擊敗未擔任編隊隊長的敵方英雄時士氣提升。適用於雙方。[預設：6]" />
+		<string id="KDHIT_snw15OQ" text="當未分配的英雄擊倒未擔任編隊隊長的敵方英雄時，攻擊方士兵（預設為半徑 15 公尺內的所有友軍士兵）士氣提升。雙方皆適用。[ 預設：6 ]" />
 		<string id="KDHIT_9oNClO7" text="當未分配的英雄擊倒編隊隊長" />
-		<string id="KDHIT_iPTAubL" text="攻擊方部隊（預設情況下，所有友軍部隊在25米半徑內）在未分配的英雄擊敗擔任編隊隊長的敵方英雄時士氣提升。適用於雙方。[預設：7]" />
+		<string id="KDHIT_iPTAubL" text="當未分配的英雄擊倒擔任編隊隊長的敵方英雄時，攻擊方士兵（預設為半徑 25 公尺內的所有友軍士兵）士氣提升。雙方皆適用。[ 預設：7 ]" />
 		<string id="KDHIT_mN9WAX3" text="當未分配的英雄擊倒將軍" />
-		<string id="KDHIT_7Vy0gz0" text="攻擊方部隊（預設情況下，所有友軍部隊在35米半徑內）在未分配的英雄擊敗敵方將軍時士氣提升。適用於雙方。[預設：8]" />
+		<string id="KDHIT_7Vy0gz0" text="當未分配的英雄擊倒敵方將軍時，攻擊方士兵（預設為半徑 35 公尺內的所有友軍士兵）士氣提升。雙方皆適用。[ 預設：8 ]" />
 		<string id="KDHIT_qgy5fZD" text="當編隊隊長擊倒未分配的英雄" />
-		<string id="KDHIT_PyH89Di" text="攻擊方部隊（編隊隊長的編隊部隊）在編隊隊長擊敗未擔任編隊隊長的敵方英雄時士氣提升。適用於雙方。[預設：10]" />
+		<string id="KDHIT_PyH89Di" text="當編隊隊長擊倒未擔任編隊隊長的敵方英雄時，攻擊方士兵（該隊長編隊中的士兵）士氣提升。雙方皆適用。[ 預設：10 ]" />
 		<string id="KDHIT_YO4yUEG" text="當編隊隊長擊倒編隊隊長" />
-		<string id="KDHIT_EhX1Z35" text="攻擊方部隊（編隊隊長的編隊部隊）在編隊隊長擊敗擔任編隊隊長的敵方英雄時士氣提升。適用於雙方。[預設：11]" />
+		<string id="KDHIT_EhX1Z35" text="當編隊隊長擊倒擔任編隊隊長的敵方英雄時，攻擊方士兵（該隊長編隊中的士兵）士氣提升。雙方皆適用。[ 預設：11 ]" />
 		<string id="KDHIT_o898cli" text="當編隊隊長擊倒將軍" />
-		<string id="KDHIT_NSzvTKl" text="攻擊方部隊（編隊隊長的編隊部隊）在編隊隊長擊敗敵方將軍時士氣提升。適用於雙方。[預設：12]" />
+		<string id="KDHIT_NSzvTKl" text="當編隊隊長擊倒敵方將軍時，攻擊方士兵（該隊長編隊中的士兵）士氣提升。雙方皆適用。[ 預設：12 ]" />
 		<string id="KDHIT_cAGHoTV" text="當將軍擊倒未分配的英雄" />
-		<string id="KDHIT_0DyVL1g" text="攻擊方部隊（所有友軍部隊）在將軍擊敗未擔任編隊隊長的敵方英雄時士氣提升。適用於雙方。[預設：14]" />
+		<string id="KDHIT_0DyVL1g" text="當將軍擊倒未擔任編隊隊長的敵方英雄時，攻擊方士兵（所有友軍士兵）士氣提升。雙方皆適用。[ 預設：14 ]" />
 		<string id="KDHIT_Mr7cbdv" text="當將軍擊倒編隊隊長" />
-		<string id="KDHIT_6hBug9f" text="攻擊方部隊（所有友軍部隊）在將軍擊敗擔任編隊隊長的敵方英雄時士氣提升。適用於雙方。[預設：15]" />
+		<string id="KDHIT_6hBug9f" text="當將軍擊倒擔任編隊隊長的敵方英雄時，攻擊方士兵（所有友軍士兵）士氣提升。雙方皆適用。[ 預設：15 ]" />
 		<string id="KDHIT_Za6yOdt" text="當將軍擊倒將軍" />
-		<string id="KDHIT_kqmtG3J" text="攻擊方部隊（所有友軍部隊）在將軍擊敗敵方將軍時士氣提升。適用於雙方。[預設：16]" />
-		<string id="KDHIT_YD0DERb" text="螢幕通知文本" />
-		<string id="KDHIT_iV3XC78" text="友軍將軍陣亡" />
-		<string id="KDHIT_s56GZlT" text="當友軍將軍在戰鬥中陣亡時，將顯示此文本。" />
-		<string id="KDHIT_wVePvMm" text="敵軍將軍陣亡" />
-		<string id="KDHIT_EeI805q" text="當敵軍將軍在戰鬥中陣亡時，將顯示此文本。" />
-		<string id="KDHIT_qbFTkze" text="友軍步兵隊長陣亡" />
-		<string id="KDHIT_UHNgIVw" text="當友軍步兵隊長在戰鬥中陣亡時，將顯示此文本。" />
-		<string id="KDHIT_WoZPz6c" text="友軍遠程隊長陣亡" />
-		<string id="KDHIT_oVJ3eRy" text="當友軍遠程隊長在戰鬥中陣亡時，將顯示此文本。" />
-		<string id="KDHIT_b8AAr0U" text="友軍騎兵隊長陣亡" />
-		<string id="KDHIT_AQNuxE5" text="當友軍騎兵隊長在戰鬥中陣亡時，將顯示此文本。" />
-		<string id="KDHIT_s5VAzgZ" text="友軍騎射隊長陣亡" />
-		<string id="KDHIT_xoLedGz" text="當友軍騎射隊長在戰鬥中陣亡時，將顯示此文本。" />
-		<string id="KDHIT_6WCwIwf" text="敵軍步兵隊長陣亡" />
-		<string id="KDHIT_s4PzqoL" text="當敵軍步兵隊長在戰鬥中陣亡時，將顯示此文本。" />
-		<string id="KDHIT_FSznMXB" text="敵軍遠程隊長陣亡" />
-		<string id="KDHIT_E5blIa4" text="當敵軍遠程隊長在戰鬥中陣亡時，將顯示此文本。" />
-		<string id="KDHIT_Q6uPIqN" text="敵軍騎兵隊長陣亡" />
-		<string id="KDHIT_LTMUzWd" text="當敵軍騎兵隊長在戰鬥中陣亡時，將顯示此文本。" />
-		<string id="KDHIT_NASm63y" text="敵軍騎射隊長陣亡" />
-		<string id="KDHIT_ZZwZSL9" text="當敵軍騎射隊長在戰鬥中陣亡時，將顯示此文本。" />
-		<string id="KDHIT_Q6yrpIe" text="友軍未分配英雄陣亡" />
-		<string id="KDHIT_3q3G6R5" text="當友軍未分配英雄在戰鬥中陣亡時，將顯示此文本。" />
-		<string id="KDHIT_otYAcfm" text="敵軍未分配英雄陣亡" />
-		<string id="KDHIT_tCIe7Fw" text="當敵軍未分配英雄在戰鬥中陣亡時，將顯示此文本。" />
+		<string id="KDHIT_kqmtG3J" text="當將軍擊倒敵方將軍時，攻擊方士兵（所有友軍士兵）士氣提升。雙方皆適用。[ 預設：16 ]" />
+		<string id="KDHIT_YD0DERb" text="螢幕通知文字" />
+		<string id="KDHIT_iV3XC78" text="友軍將軍倒下" />
+		<string id="KDHIT_s56GZlT" text="當友軍將軍在戰鬥中倒下時，將顯示此文字。" />
+		<string id="KDHIT_wVePvMm" text="敵軍將軍倒下" />
+		<string id="KDHIT_EeI805q" text="當敵軍將軍在戰鬥中倒下時，將顯示此文字。" />
+		<string id="KDHIT_qbFTkze" text="友軍步兵隊長倒下" />
+		<string id="KDHIT_UHNgIVw" text="當友軍步兵隊長在戰鬥中倒下時，將顯示此文字。" />
+		<string id="KDHIT_WoZPz6c" text="友軍遠程隊長倒下" />
+		<string id="KDHIT_oVJ3eRy" text="當友軍遠程隊長在戰鬥中倒下時，將顯示此文字。" />
+		<string id="KDHIT_b8AAr0U" text="友軍騎兵隊長倒下" />
+		<string id="KDHIT_AQNuxE5" text="當友軍騎兵隊長在戰鬥中倒下時，將顯示此文字。" />
+		<string id="KDHIT_s5VAzgZ" text="友軍騎射隊長倒下" />
+		<string id="KDHIT_xoLedGz" text="當友軍騎射隊長在戰鬥中倒下時，將顯示此文字。" />
+		<string id="KDHIT_6WCwIwf" text="敵軍步兵隊長倒下" />
+		<string id="KDHIT_s4PzqoL" text="當敵軍步兵隊長在戰鬥中倒下時，將顯示此文字。" />
+		<string id="KDHIT_FSznMXB" text="敵軍遠程隊長倒下" />
+		<string id="KDHIT_E5blIa4" text="當敵軍遠程隊長在戰鬥中倒下時，將顯示此文字。" />
+		<string id="KDHIT_Q6uPIqN" text="敵軍騎兵隊長倒下" />
+		<string id="KDHIT_LTMUzWd" text="當敵軍騎兵隊長在戰鬥中倒下時，將顯示此文字。" />
+		<string id="KDHIT_NASm63y" text="敵軍騎射隊長倒下" />
+		<string id="KDHIT_ZZwZSL9" text="當敵軍騎射隊長在戰鬥中倒下時，將顯示此文字。" />
+		<string id="KDHIT_Q6yrpIe" text="友軍未分配英雄倒下" />
+		<string id="KDHIT_3q3G6R5" text="當友軍未分配英雄在戰鬥中倒下時，將顯示此文字。" />
+		<string id="KDHIT_otYAcfm" text="敵軍未分配英雄倒下" />
+		<string id="KDHIT_tCIe7Fw" text="當敵軍未分配英雄在戰鬥中倒下時，將顯示此文字。" />
 		<string id="KDHIT_IG2AH0v" text="技術設定" />
 		<string id="KDHIT_AGgXl75" text="除錯日誌" />
-		<string id="KDHIT_BQhlZPM" text="除錯日誌。[預設：停用]" />
+		<string id="KDHIT_BQhlZPM" text="除錯日誌。[ 預設：停用 ]" />
 		<string id="KDHIT_hOGKEE2" text="隱藏未分配英雄的通知" />
-		<string id="KDHIT_KoXnreW" text="當未分配的英雄被擊倒時隱藏螢幕通知。[預設：停用]" />
+		<string id="KDHIT_KoXnreW" text="當未分配的英雄被擊倒時隱藏螢幕通知。[ 預設：停用 ]" />
 		<string id="KDHIT_Z30i9MU" text="停用英雄被擊倒時的音效" />
-		<string id="KDHIT_3ol4FO4" text="啟用後，當英雄被擊倒時播放的介面音效將被靜音。螢幕通知仍會顯示。[預設：停用]" />
+		<string id="KDHIT_3ol4FO4" text="啟用後，當英雄被擊倒時播放的介面音效將被靜音。螢幕通知仍會顯示。[ 預設：停用 ]" />
 		<string id="KDHIT_hFq3Zt9" text="播放英雄倒下反應語音" />
-		<string id="KDHIT_Bn7pXo2" text="啟用後，當友方將軍或編隊隊長在戰鬥中被擊倒時，會播放你角色說出的反應語音。[預設：啟用]" />
-		<string id="KDHIT_trch5ga" text="普通士兵隊長計入" />
-		<string id="KDHIT_BM1npXR" text="啟用後，率領編隊的普通士兵也算作編隊隊長，無論是他被擊倒還是他擊倒他人。停用後，只有英雄算作隊長。[預設：啟用]" />
+		<string id="KDHIT_Bn7pXo2" text="啟用後，當友軍將軍或編隊隊長在戰鬥中被擊倒時，會播放你角色說出的反應語音。[ 預設：啟用 ]" />
+		<string id="KDHIT_trch5ga" text="計入普通士兵隊長" />
+		<string id="KDHIT_BM1npXR" text="啟用後，率領編隊的普通士兵也算作編隊隊長，無論是他被擊倒還是他擊倒他人。停用後，只有英雄算作隊長。[ 預設：啟用 ]" />
 		<string id="KDHIT_57qRnbg" text="你的將軍倒下了！沒有人能救你了！" />
 		<string id="KDHIT_YxuK6fA" text="敵軍將軍倒下了！勝利屬於我們！" />
 		<string id="KDHIT_ABEqr3n" text="你的步兵隊長倒下了！投降吧！" />
